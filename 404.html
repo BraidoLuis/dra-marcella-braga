@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#edf8f6">
+  <title>404 — Página não encontrada | Dra. Marcella Braga</title>
+  <!-- A URL de erro pode ter vários níveis de pastas. -->
+  <base href="/">
+  <script>
+    const base = document.querySelector('base');
+    if (location.protocol === 'file:') base.href = './';
+    else if (location.pathname.startsWith('/dra-marcella-braga/')) base.href = '/dra-marcella-braga/';
+  </script>
+  <link rel="icon" href="assets/img/simbolo.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100svh }
+    header { padding: 14px }
+    .brand { margin: auto }
+    main { flex: 1; display: grid; align-items: center }
+    .code {
+      display: flex; align-items: center; gap: .07em;
+      font: 500 clamp(4rem, 8vw, 8rem)/1 var(--display);
+      color: var(--teal);
+    }
+    .code svg { width: .72em; height: .72em; transform: rotate(-12deg); stroke-width: 2.6 }
+    h1 { font-size: clamp(1.8rem, 3.7vw, 3.5rem); line-height: 1.18 }
+    .actions { flex-wrap: wrap }
+    @media (max-width: 800px) {
+      .code { justify-content: center }
+      .hero-grid { padding-block: 32px }
+      .portrait { width: min(60vw, 300px) }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="assets/img/logo.png" width="402" height="206" alt="Dra. Marcella Braga — Início"></a>
+  </header>
+  <main class="hero">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <div class="code" aria-hidden="true">4<svg viewBox="0 0 48 48">
+          <ellipse cx="17" cy="10" rx="4" ry="6" transform="rotate(-12 17 10)"/>
+          <ellipse cx="31" cy="10" rx="4" ry="6" transform="rotate(12 31 10)"/>
+          <ellipse cx="7" cy="21" rx="3.8" ry="5.4" transform="rotate(-25 7 21)"/>
+          <ellipse cx="41" cy="21" rx="3.8" ry="5.4" transform="rotate(25 41 21)"/>
+          <path d="M24 20C17 20 9 32 9 36s3 8 9 6q6-2 12 0c6 2 9-2 9-6S31 20 24 20Z"/>
+        </svg>4</div>
+        <h1>Página não encontrada</h1>
+        <p>O link pode ter mudado. Volte ao início para conhecer o curso ou vá direto aos agendamentos.</p>
+        <div class="actions">
+          <a class="btn" href="./">Voltar ao início</a>
+          <a class="btn outline" href="./#agendamentos">Agendar consulta</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/img/marcella.webp" width="1152" height="1728" alt="Dra. Marcella Braga com um cão no colo">
+      </div>
+    </div>
+  </main>
+</body>
+</html>
