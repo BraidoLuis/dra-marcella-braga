@@ -16,6 +16,8 @@
   --mist: #edf8f6;
   --line: #aac7cb;
   --display: Cinzel, Georgia, serif;
+  --feedback-fast: 160ms ease-out;
+  --feedback-soft: 260ms cubic-bezier(.2,.7,.3,1);
   color: #354e50;
   font: 400 100%/1.8 Merriweather, Georgia, serif;
 }
@@ -34,7 +36,7 @@ a, button {
   text-underline-offset: .27em;
 }
 button { background: none; padding: 0; border: 0 }
-a:hover { color: #116762; text-decoration: underline }
+a:focus-visible { text-decoration: underline }
 :focus-visible { outline: 3px solid #944820; outline-offset: 4px }
 .skip { position: absolute; top: -8rem; z-index: 4; padding: 12px; background: white }
 .skip:focus { top: 8px; left: 8px }
@@ -58,11 +60,15 @@ nav a, .btn { text-decoration: none }
   border: 1px solid var(--teal); border-radius: 12px;
   background: var(--teal); color: #fff; line-height: 1.5;
   text-align: center; font-weight: 600;
-  transition: background-color .2s, color .2s, transform .2s;
+  transition: background-color var(--feedback-fast), color var(--feedback-fast),
+              border-color var(--feedback-fast), box-shadow var(--feedback-fast),
+              transform var(--feedback-fast);
 }
 .bar .btn { min-height: 46px; padding: 10px 19px }
 .outline { color: var(--ink); background: transparent }
-.btn:hover { color: white; background: var(--ink); text-decoration: none; transform: translateY(-2px) }
+.btn:where(:not(:disabled)):is(:focus-visible, :active) {
+  color: white; background: var(--ink); text-decoration: none;
+}
 .hero { background: url(../img/ondas.svg) center/100% 100% no-repeat, linear-gradient(105deg,#f6fcfb,#e5f5f2 60%,#c4e4df); overflow: hidden }
 .hero-grid {
   display: grid; grid-template-columns: 53% 44%; gap: 3%; align-items: center;
@@ -109,7 +115,7 @@ dialog {
   font: 32px/1 Arial,sans-serif; background: white; border-radius: 50%;
 }
 dialog::backdrop { background: #112f31b8 }
-.close:hover { background: var(--mist); color: black }
+
 @media (max-width: 1040px) {
   .wrap { width: 91% }
   .bar nav { gap: 18px }
@@ -202,9 +208,9 @@ dialog::backdrop { background: #112f31b8 }
 }
 .course-banner .panel-action {
   background: #effaf7; color: var(--ink); padding: .67em 1em; border-radius: 6px;
-  transition: background-color .2s;
+  transition: background-color var(--feedback-fast), box-shadow var(--feedback-fast);
 }
-.course-banner:hover .panel-action { background: #cde8e3 }
+.course-banner:is(:focus-visible, :active) .panel-action { background: #cde8e3 }
 .course-banner-photo {
   min-height: 350px; position: relative; display: block;
   overflow: hidden; border-left: 4px solid #aac7cb;
@@ -228,8 +234,8 @@ dialog::backdrop { background: #112f31b8 }
 }
 .booking-copy h3 { font-size: clamp(1.55rem, 2.65vw, 2.55rem); text-wrap: initial }
 .booking-location { font-size: .95rem }
-.booking-banner:hover { text-decoration: none }
-.booking-banner:hover .btn { background: var(--ink); transform: translateY(-2px) }
+.booking-banner:is(:focus-visible, :active), .course-banner:focus-visible { text-decoration: none }
+.booking-banner:is(:focus-visible, :active) .btn { background: var(--ink) }
 
 .course-dialog {
   width: min(92%, 910px); max-height: min(91vh, 91dvh); border-radius: 0;
@@ -270,8 +276,8 @@ dialog::backdrop { background: #112f31b8 }
   min-width: 44px; min-height: 44px; border: 1px solid var(--line);
   border-radius: 22px; background: var(--mist);
 }
-.testimonial-toolbar button:hover, .testimonial-dots button:hover,
-.testimonial-dots button[aria-current] { background: var(--ink); color: #fff }
+.testimonial-toolbar button:is(:focus-visible, :active),
+.testimonial-dots button:is(:focus-visible, :active, [aria-current]) { background: var(--ink); color: #fff }
 .testimonial-pause { font-size: .78rem; padding-inline: .75rem }
 .testimonial-pause[aria-pressed=true] { border-color: var(--ink); text-decoration: underline }
 .testimonial-viewport { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin }
@@ -364,8 +370,8 @@ dialog::backdrop { background: #112f31b8 }
   .footer-whatsapp:not(:hover, :focus-visible, :active) {
     animation: button-sway 4s ease-in-out infinite;
   }
-  .course-banner:hover .panel-action, .course-banner:focus-visible .panel-action,
-  .booking-banner:hover .btn, .booking-banner:focus-visible .btn {
+  .course-banner:is(:hover, :focus-visible, :active) .panel-action,
+  .booking-banner:is(:hover, :focus-visible, :active) .btn {
     animation: none;
   }
   @keyframes button-sway {
@@ -393,13 +399,13 @@ dialog::backdrop { background: #112f31b8 }
 .site-footer h2 { font: 600 1.12rem/1.35 var(--display); color: #fff; margin-bottom: 8px }
 .footer-grid a, .footer-grid p, .footer-legal { font-size: .87rem }
 .site-footer a { color: #f2fbf9; overflow-wrap: anywhere }
-.site-footer a:hover { color: white; text-decoration: underline }
+
 .site-footer :focus-visible { outline-color: #b9ebe3 }
 .footer-contact .footer-whatsapp {
   margin: 5px 0; padding: 8px 12px; min-height: 44px;
   color: var(--ink); background: #e4f3ef; border-color: transparent;
 }
-.footer-contact .footer-whatsapp:hover { color: var(--ink); background: white }
+.footer-contact .footer-whatsapp:is(:focus-visible, :active) { color: var(--ink); background: white }
 .footer-legal {
   border-top: 1px solid #aac7cb75; display: flex; flex-wrap: wrap;
   justify-content: space-between; gap: 8px 24px;
@@ -420,4 +426,79 @@ dialog::backdrop { background: #112f31b8 }
   .footer-nav h2 { grid-column: 1 / -1 }
   .footer-grid a:not(.btn, .brand) { padding-block: 4px }
   .footer-legal { flex-direction: column }
+}
+
+/* Feedback de controles. O conteúdo estático mantém a aparência de leitura. */
+#menu a:not(.btn), .footer-nav a {
+  position: relative;
+}
+#menu a:not(.btn)::after, .footer-nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -.12em;
+  width: 100%; height: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: left;
+  pointer-events: none; transition: transform var(--feedback-soft);
+}
+#menu a:not(.btn):focus-visible::after, .footer-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+#menu a:not(.btn):focus-visible, .footer-nav a:focus-visible { text-decoration: none }
+
+.brand img, .course-banner-photo img {
+  transition: transform var(--feedback-soft), opacity var(--feedback-fast);
+}
+.booking-photo { transition: filter var(--feedback-soft) }
+.booking-banner, .course-banner, .testimonial-open {
+  transition: box-shadow var(--feedback-soft), border-color var(--feedback-fast),
+              background-color var(--feedback-fast);
+}
+.testimonial-open:is(:focus-visible, :active) {
+  background: #e4f3ef; border-color: var(--teal);
+}
+.btn svg, .panel-action svg, .footer-legal a svg {
+  transition: transform var(--feedback-fast);
+}
+.toggle, .close, .testimonial-toolbar button, .testimonial-dots button {
+  transition: background-color var(--feedback-fast), color var(--feedback-fast),
+              border-color var(--feedback-fast);
+}
+.toggle { border-radius: 8px }
+.toggle:is(:focus-visible, :active, [aria-expanded=true]), .close:is(:focus-visible, :active) {
+  background: #d8ede8; color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover { color: #116762; text-decoration: underline }
+  .site-footer a:hover { color: white }
+  #menu a:not(.btn):hover, .footer-nav a:hover, .booking-banner:hover { text-decoration: none }
+  #menu a:not(.btn):hover::after, .footer-nav a:hover::after { transform: scaleX(1) }
+  .btn:not(:disabled):hover {
+    color: white; background: var(--ink); text-decoration: none;
+    box-shadow: 0 3px 9px #214e502b;
+  }
+  .footer-contact .footer-whatsapp:hover { color: var(--ink); background: white }
+  .brand:hover img { opacity: .85 }
+  .course-banner:hover, .booking-banner:hover { box-shadow: 0 10px 25px #214e5026 }
+  .course-banner:hover .panel-action { background: #cde8e3 }
+  .booking-banner:hover { background: #f5fbf9; border-color: #649d9c }
+  .booking-banner:hover .btn { background: var(--ink) }
+  .toggle:hover, .close:hover { background: #d8ede8; color: var(--ink) }
+  .testimonial-toolbar button:hover, .testimonial-dots button:hover { background: var(--ink); color: white }
+  .testimonial-open:hover { background: #e4f3ef; border-color: var(--teal) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.btn:active, .booking-banner:active .btn, .course-banner:active .panel-action {
+    transform: scale(.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled, :active):hover { transform: translateY(-2px) }
+  .brand:hover img { transform: translateY(-1px) }
+  .course-banner:hover .course-banner-photo img { transform: scale(1.035) }
+  .booking-banner:hover .booking-photo { filter: saturate(1.08) }
+  .btn:hover svg, .booking-banner:hover .btn svg, .panel-action:hover svg,
+  .course-banner:hover .panel-action svg, .footer-legal a:hover svg {
+    transform: translateX(3px);
+  }
 }
