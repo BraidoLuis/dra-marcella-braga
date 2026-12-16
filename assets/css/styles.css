@@ -43,14 +43,14 @@ header { position: relative; z-index: 2; background: white }
 html:has(.site-header) { scroll-padding-top: 115px }
 .site-header { position: sticky; top: 0; border-bottom: 1px solid #aac7cb60 }
 .bar .menu-booking { display: none }
-.bar, nav, footer, .actions {
+.bar, nav, .actions {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .bar { padding-block: 12px }
 .brand { width: clamp(145px, 12vw, 176px); display: block }
 nav { gap: clamp(24px, 3.5vw, 64px) }
-nav, footer, .btn { font-size: .935rem; font-weight: 500 }
-nav a, footer a, .btn { text-decoration: none }
+nav, .btn { font-size: .935rem; font-weight: 500 }
+nav a, .btn { text-decoration: none }
 .toggle { display: none }
 .btn {
   display: inline-flex; justify-content: center; align-items: center;
@@ -99,8 +99,6 @@ h1 {
 .split { display: grid; grid-template-columns: 41% 1fr; gap: 9%; align-items: center; max-width: 1030px }
 .split p { margin-block: 22px }
 .split img { aspect-ratio: 1/1.14; object-position: center 28%; box-shadow: 8px 8px 0 var(--mist) }
-footer { padding-block: 55px }
-footer nav, address { display: grid; gap: 8px; font-style: normal }
 html:has(dialog[open]) { overflow: hidden }
 dialog {
   border: 0; border-radius: 20px; width: min(92%,500px); padding: 0;
@@ -149,7 +147,6 @@ dialog::backdrop { background: #112f31b8 }
   .actions { margin-top: 24px }
   .split { display: flex; flex-direction: column; gap: 34px; max-width: 550px }
   .split img { width: min(100%,390px); aspect-ratio: 1 }
-  footer { flex-wrap: wrap; font-size: .83rem }
 }
 @media (max-width: 600px) {
   .bar { gap: 6px }
@@ -161,8 +158,6 @@ dialog::backdrop { background: #112f31b8 }
   .heading { margin-bottom: 22px }
   .split { width: 88% }
   h2 { font-size: clamp(1.35rem,6vw,1.8rem) }
-  footer { flex-direction: column; text-align: center }
-  footer a { padding: 5px }
 }
 @media (max-width: 370px) {
   .actions svg { display: none }
@@ -365,7 +360,8 @@ dialog::backdrop { background: #112f31b8 }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:hover, :focus-visible, :active) {
+  main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:hover, :focus-visible, :active),
+  .footer-whatsapp:not(:hover, :focus-visible, :active) {
     animation: button-sway 4s ease-in-out infinite;
   }
   .course-banner:hover .panel-action, .course-banner:focus-visible .panel-action,
@@ -379,4 +375,49 @@ dialog::backdrop { background: #112f31b8 }
     12% { rotate: -3deg }
     16% { rotate: 2deg }
   }
+}
+
+.site-footer { background: var(--ink); color: #edf8f6 }
+.footer-grid {
+  display: grid; grid-template-columns: 1.15fr 1fr 1.2fr;
+  align-items: start; gap: clamp(20px, 4vw, 58px);
+  padding-block: clamp(30px, 4vw, 55px);
+}
+.footer-brand { display: grid; justify-items: start; gap: 11px }
+.footer-brand .brand { display: grid; width: 174px; padding: 10px 13px; background: white }
+.footer-brand p { max-width: 27ch }
+.footer-brand p:last-child { font-weight: 700; color: #c5e3df }
+.footer-nav, .footer-contact address {
+  display: grid; justify-items: start; gap: 6px; font-style: normal;
+}
+.site-footer h2 { font: 600 1.12rem/1.35 var(--display); color: #fff; margin-bottom: 8px }
+.footer-grid a, .footer-grid p, .footer-legal { font-size: .87rem }
+.site-footer a { color: #f2fbf9; overflow-wrap: anywhere }
+.site-footer a:hover { color: white; text-decoration: underline }
+.site-footer :focus-visible { outline-color: #b9ebe3 }
+.footer-contact .footer-whatsapp {
+  margin: 5px 0; padding: 8px 12px; min-height: 44px;
+  color: var(--ink); background: #e4f3ef; border-color: transparent;
+}
+.footer-contact .footer-whatsapp:hover { color: var(--ink); background: white }
+.footer-legal {
+  border-top: 1px solid #aac7cb75; display: flex; flex-wrap: wrap;
+  justify-content: space-between; gap: 8px 24px;
+  padding: 18px 0 22px; color: #d5ece8;
+}
+.footer-legal a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700 }
+@media (max-width: 800px) {
+  .footer-grid { grid-template-columns: 1fr 1fr }
+  .footer-brand { grid-column: 1 / -1 }
+  .footer-brand p { max-width: none }
+}
+@media (max-width: 530px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 24px }
+  .footer-nav, .footer-contact {
+    padding-top: 18px; border-top: 1px solid #aac7cb55;
+  }
+  .footer-nav { grid-template-columns: 1fr 1fr }
+  .footer-nav h2 { grid-column: 1 / -1 }
+  .footer-grid a:not(.btn, .brand) { padding-block: 4px }
+  .footer-legal { flex-direction: column }
 }
