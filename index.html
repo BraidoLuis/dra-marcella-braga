@@ -43,6 +43,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/merriweather.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/testimonial-carousel.js"></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -67,7 +68,7 @@
     <div class="wrap bar">
       <a href="#inicio" class="brand"><img src="assets/img/logo.png" alt="Dra. Marcella Braga — Início" width="402" height="206"></a>
       <button class="toggle" aria-label="Menu de navegação" aria-expanded="false" aria-controls="menu"><span></span></button>
-      <nav id="menu" aria-label="Principal"><a href="#cursos">Cursos</a><a href="#agendamentos">Agendamentos</a><a href="#sobre">Sobre</a></nav>
+      <nav id="menu" aria-label="Principal"><a href="#cursos">Cursos</a><a href="#agendamentos">Agendamentos</a><a href="#sobre">Sobre</a><a href="#depoimentos">Depoimentos</a></nav>
       <a class="btn" href="#agendamentos"><svg aria-hidden="true"><use href="#calendar"/></svg>Agendar consulta</a>
     </div>
   </header>
@@ -89,33 +90,44 @@
       </div>
     </section>
 
-    <section id="cursos" class="wrap block">
-      <h2 class="heading">Conheça meus cursos</h2>
-      <button class="feature" aria-haspopup="dialog" aria-controls="resumo">
-        <img src="assets/img/curso.webp" width="900" height="1350" alt="" loading="lazy">
-        <span><strong>Aperfeiçoamento em Dermatologia</strong>
-        <span class="more">Conhecer o curso <svg aria-hidden="true"><use href="#arrow"/></svg></span></span>
+    <section id="cursos" class="wrap block" aria-labelledby="cursos-titulo">
+      <h2 class="heading" id="cursos-titulo">Conheça meus cursos</h2>
+      <button class="course-banner" type="button" aria-haspopup="dialog" aria-controls="resumo">
+        <span class="course-banner-copy">
+          <span class="panel-label">Formação veterinária</span>
+          <strong>Aperfeiçoamento<br> em Dermatologia</strong>
+          <span class="panel-action">Conhecer o curso <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </span>
+        <span class="course-banner-photo">
+          <img src="assets/img/curso.webp" width="900" height="1350" alt="" loading="lazy">
+        </span>
       </button>
-      <dialog id="resumo" aria-labelledby="nome">
-        <button class="close" aria-label="Fechar janela">×</button>
-        <img src="assets/img/curso.webp" width="900" height="1350" alt="Dra. Marcella com um tablet" loading="lazy">
-        <div>
-          <h3 id="nome">Aperfeiçoamento em Dermatologia</h3>
-          <p>Um curso para quem deseja aprofundar os estudos em dermatologia veterinária de cães e gatos.</p>
-          <a class="btn" href="#curso">Ver detalhes do curso <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <dialog id="resumo" class="course-dialog" aria-labelledby="nome" aria-describedby="resumo-descricao">
+        <div class="course-dialog-grid">
+          <img class="course-dialog-photo" src="assets/img/docente.webp" width="900" height="1350" alt="Dra. Marcella Braga" loading="lazy">
+          <div class="course-dialog-copy">
+            <button class="close" type="button" aria-label="Fechar resumo do curso" autofocus>×</button>
+            <p class="panel-label">Formação veterinária</p>
+            <h3 id="nome">Aperfeiçoamento em Dermatologia</h3>
+            <p id="resumo-descricao">Um curso para aprofundar seus conhecimentos sobre a pele de cães e gatos, com a Dra. Marcella Braga.</p>
+            <a class="btn" href="#curso">Ver detalhes do curso <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </dialog>
     </section>
 
-    <section id="agendamentos" class="block tint">
+    <section id="agendamentos" class="block tint" aria-labelledby="agendamentos-titulo">
       <div class="wrap">
-        <h2 class="heading">Faça um agendamento</h2>
-        <article class="booking">
-          <svg aria-hidden="true"><use href="#paw"/></svg>
-          <div><h3>Consulta de dermatologia e alergologia</h3>
-          <p>Para cães e gatos na Barra da Tijuca, Rio de Janeiro.</p></div>
-          <a class="btn" href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20dermatologia%20e%20alergologia%20para%20meu%20pet.%20Poderia%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F"><svg aria-hidden="true"><use href="#chat"/></svg>Agendar pelo WhatsApp</a>
-        </article>
+        <h2 class="heading" id="agendamentos-titulo">Faça um agendamento</h2>
+        <a class="booking-banner" href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20dermatologia%20e%20alergologia%20para%20o%20meu%20pet%20na%20Barra%20da%20Tijuca.%20Poderia%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F">
+          <img class="booking-photo" src="assets/img/atendimento.webp" width="1050" height="1575" alt="" loading="lazy">
+          <div class="booking-copy">
+            <p class="panel-label"><svg aria-hidden="true"><use href="#paw"/></svg> Atendimento para cães e gatos</p>
+            <h3>Consulta de dermatologia e alergologia</h3>
+            <p class="booking-location"><strong>Barra da Tijuca, Rio de Janeiro</strong><br>Av. das Américas, 7907</p>
+            <span class="btn"><svg aria-hidden="true"><use href="#chat"/></svg> Agendar pelo WhatsApp</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -129,21 +141,65 @@
       </div>
     </section>
 
-    <section id="curso" class="tint block" tabindex="-1">
-      <div class="wrap split">
-        <img src="assets/img/docente.webp" width="900" height="1350" alt="Dra. Marcella Braga, professora do curso" loading="lazy">
-        <div>
-          <h2>Aperfeiçoamento em Dermatologia</h2>
-          <p>Quer estudar mais sobre a pele de cães e gatos? Meu curso de aperfeiçoamento é voltado a quem busca aprofundar seus conhecimentos em dermatologia veterinária.</p>
-          <p>Fale comigo pelo WhatsApp para conhecer o conteúdo programático, o formato das aulas e os requisitos de inscrição.</p>
-          <a class="btn" href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20o%20curso%20de%20Aperfei%C3%A7oamento%20em%20Dermatologia.%20Poderia%20me%20enviar%20o%20programa%2C%20o%20formato%20das%20aulas%20e%20os%20requisitos%20de%20inscri%C3%A7%C3%A3o%3F"><svg aria-hidden="true"><use href="#chat"/></svg>Pedir informações sobre o curso</a>
+    <section id="depoimentos" class="wrap block" aria-labelledby="testimonials-title">
+      <h2 class="heading" id="testimonials-title">Depoimentos</h2>
+      <div data-testimonial-carousel>
+        <div class="testimonials-placeholder">
+          <img src="assets/img/simbolo.png" alt="" width="96" height="96" loading="lazy">
+          <div>
+            <p><strong>Depoimentos em breve</strong></p>
+            <p>Acompanhe os atendimentos e os conteúdos da Dra. Marcella no Instagram.</p>
+          </div>
+          <a class="panel-action" href="https://www.instagram.com/dra.marcellabraga/">Ver perfil no Instagram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="testimonial-toolbar" hidden>
+          <span class="testimonial-status"></span>
+          <div class="testimonial-arrows">
+            <button class="testimonial-pause" type="button" aria-pressed="false">Pausar rolagem</button>
+            <button class="testimonial-prev" type="button" aria-label="Depoimento anterior">←</button>
+            <button class="testimonial-next" type="button" aria-label="Próximo depoimento">→</button>
+          </div>
+        </div>
+        <div class="testimonial-viewport" role="region" aria-roledescription="carrossel" aria-labelledby="testimonials-title" hidden>
+          <div class="testimonial-track">
+            <!-- Adicione um figure.testimonial-slide por depoimento aprovado. Dentro do figure,
+                 use um link .testimonial-open para a imagem e um img com o texto do relato no alt. -->
+          </div>
+        </div>
+        <div class="testimonial-dots" role="group" aria-label="Escolher depoimento" hidden></div>
+        <dialog class="testimonial-dialog" aria-label="Depoimento ampliado">
+          <form method="dialog"><button class="close" type="submit" aria-label="Fechar depoimento ampliado" autofocus>×</button></form>
+          <img alt="">
+        </dialog>
+      </div>
+    </section>
+
+    <section id="curso" class="block offer" tabindex="-1" aria-labelledby="curso-titulo">
+      <div class="wrap offer-grid">
+        <figure class="offer-portrait">
+          <img src="assets/img/docente.webp" width="900" height="1350" alt="Dra. Marcella Braga de jaleco" loading="lazy">
+          <figcaption>Dra. Marcella Braga <span>CRMV-RJ 9540</span></figcaption>
+        </figure>
+        <div class="offer-card">
+          <p class="panel-label">Formação veterinária</p>
+          <h2 id="curso-titulo">Aperfeiçoamento em Dermatologia</h2>
+          <p>Para quem quer aprofundar os conhecimentos em dermatologia veterinária de cães e gatos.</p>
+          <div class="offer-price">
+            <p class="panel-label">Condição ilustrativa</p>
+            <p class="installments"><span>4× de</span> <strong>R$ 49,25</strong></p>
+            <p>ou R$ 197,00 à vista</p>
+          </div>
+          <div class="offer-checkout">
+            <button class="btn" type="button" disabled>Inscrições em breve</button>
+            <a href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20curso%20de%20Aperfei%C3%A7oamento%20em%20Dermatologia.%20Poderia%20me%20informar%20o%20programa%2C%20o%20formato%20das%20aulas%20e%20como%20ser%C3%A3o%20as%20inscri%C3%A7%C3%B5es%3F">Pedir informações sobre o curso</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
   <footer class="wrap">
     <a href="#inicio" class="brand"><img src="assets/img/logo.png" alt="Dra. Marcella Braga — Início" width="402" height="206"></a>
-    <nav aria-label="Rodapé"><a href="#cursos">Cursos</a><a href="#agendamentos">Agendamentos</a><a href="#sobre">Sobre</a><a href="#curso">Detalhes do curso</a></nav>
+    <nav aria-label="Rodapé"><a href="#cursos">Cursos</a><a href="#agendamentos">Agendamentos</a><a href="#sobre">Sobre</a><a href="#depoimentos">Depoimentos</a><a href="#curso">Detalhes do curso</a></nav>
     <address>
       <a href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos.">WhatsApp (21) 99964-1326</a>
       <a href="mailto:marcellavet@hotmail.com">marcellavet@hotmail.com</a>

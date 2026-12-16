@@ -27,9 +27,13 @@ document.addEventListener('keydown', event => {
 
 matchMedia('(max-width: 800px)').addEventListener('change', () => setMenu(false));
 
-document.querySelector('.feature').addEventListener('click', () => summary.showModal());
+document.querySelector('.course-banner').addEventListener('click', () => summary.showModal());
 summary.querySelector('.close').addEventListener('click', () => summary.close());
 summary.querySelector('a').addEventListener('click', () => {
   summary.close();
   document.querySelector('#curso').focus({ preventScroll: true });
+});
+
+summary.addEventListener('click', event => {
+  if (event.target === summary) summary.close();
 });

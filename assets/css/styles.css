@@ -40,13 +40,13 @@ a:hover { color: #116762; text-decoration: underline }
 .skip:focus { top: 8px; left: 8px }
 .wrap { width: min(86%, 1180px); margin-inline: auto }
 header { position: relative; z-index: 2; background: white }
-.bar, nav, footer, .actions, .booking {
+.bar, nav, footer, .actions {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .bar { padding-block: 12px }
 .brand { width: clamp(145px, 12vw, 176px); display: block }
 nav { gap: clamp(24px, 3.5vw, 64px) }
-nav, footer, .btn, .more { font-size: .935rem; font-weight: 500 }
+nav, footer, .btn { font-size: .935rem; font-weight: 500 }
 nav a, footer a, .btn { text-decoration: none }
 .toggle { display: none }
 .btn {
@@ -70,7 +70,7 @@ nav a, footer a, .btn { text-decoration: none }
   font: 600 clamp(1rem,1.45vw,1.35rem)/1.5 var(--display); letter-spacing: .065em;
 }
 .signature::before { content: ""; width: 48px; height: 1px; background: #6e8688 }
-h1, h2, h3, .feature strong {
+h1, h2, h3 {
   font: 500 clamp(1.85rem,3.1vw,2.8rem)/1.22 var(--display);
   color: var(--ink); text-wrap: balance;
 }
@@ -92,29 +92,10 @@ h1 {
 .block { padding-block: clamp(60px,6vw,100px); scroll-margin-top: 12px }
 .heading { text-align: center; margin-bottom: 40px }
 .heading::after { content: ""; display: block; width: 74px; height: 2px; margin: 18px auto 0; background: #80aeac }
-.feature {
-  width: min(100%,950px); margin: auto; display: grid; align-items: center;
-  grid-template-columns: 40% 60%; overflow: hidden;
-  background: var(--ink); border-radius: 22px; color: white; text-align: left;
-}
-.feature img { height: 325px; object-position: 50% 30%; transition: transform .45s }
-.feature:hover img { transform: scale(1.04) }
-.feature > span { padding: 9% }
-.feature strong { display: block; color: white; font-size: clamp(1.55rem,2.4vw,2.15rem) }
-.more { display: inline-flex; gap: 12px; align-items: center; margin-top: 26px; border-bottom: 1px solid var(--line) }
 .tint { background: var(--mist) }
-.booking {
-  width: min(100%,1030px); border-radius: 18px; background: white;
-  margin: auto; padding: 38px; border: 1px solid var(--line);
-}
-.booking > svg { width: 52px; height: 52px; color: var(--teal) }
-.booking .btn { flex: none }
-.booking h3 { font: 600 1.2rem/1.4 Merriweather, Georgia, serif; margin-bottom: 7px }
 .split { display: grid; grid-template-columns: 41% 1fr; gap: 9%; align-items: center; max-width: 1030px }
+.split p { margin-block: 22px }
 .split img { aspect-ratio: 1/1.14; border-radius: 48% 48% 18px 18px; object-position: center 28% }
-#curso .split { grid-template-columns: 1fr 41% }
-#curso img { order: 1; border-radius: 20px; object-position: center 33% }
-.split p, dialog p { margin-block: 22px }
 footer { padding-block: 55px }
 footer nav, address { display: grid; gap: 8px; font-style: normal }
 html:has(dialog[open]) { overflow: hidden }
@@ -122,20 +103,17 @@ dialog {
   border: 0; border-radius: 20px; width: min(92%,500px); padding: 0;
   color: inherit; max-height: 90dvh; overscroll-behavior: contain;
 }
-dialog::backdrop { background: #112f31b8 }
-dialog img { height: min(32dvh,275px); object-position: center 28% }
-dialog div { padding: clamp(22px,4vw,38px) }
-dialog h3 { font-size: clamp(1.35rem,4vw,1.85rem); overflow-wrap: anywhere }
 .close {
   position: absolute; right: 12px; top: 12px; width: 44px; height: 44px;
   font: 32px/1 Arial,sans-serif; background: white; border-radius: 50%;
 }
+dialog::backdrop { background: #112f31b8 }
 .close:hover { background: var(--mist); color: black }
 @media (max-width: 1040px) {
   .wrap { width: 91% }
+  .bar nav { gap: 18px }
   .btn, .bar .btn { padding-inline: 14px; font-size: .86rem }
   .actions { gap: 10px }
-  .booking { padding: 26px }
   .split { gap: 6% }
 }
 @media (max-width: 800px) {
@@ -160,10 +138,8 @@ dialog h3 { font-size: clamp(1.35rem,4vw,1.85rem); overflow-wrap: anywhere }
   h1 { font-size: clamp(2rem,8.6vw,3.2rem); margin-block: 15px }
   .portrait { width: min(78vw,390px) }
   .actions { margin-top: 24px }
-  .booking { flex-direction: column; text-align: center }
-  .split, #curso .split { display: flex; flex-direction: column; gap: 34px; max-width: 550px }
+  .split { display: flex; flex-direction: column; gap: 34px; max-width: 550px }
   .split img { width: min(100%,390px); aspect-ratio: 1 }
-  #curso img { order: 0 }
   footer { flex-wrap: wrap; font-size: .83rem }
 }
 @media (max-width: 600px) {
@@ -174,9 +150,6 @@ dialog h3 { font-size: clamp(1.35rem,4vw,1.85rem); overflow-wrap: anywhere }
   .signature::before, .signature::after { width: 27px }
   .copy > p:not(.signature) { font-size: .94rem; line-height: 1.7 }
   .actions .btn { padding-inline: 9px; gap: 6px; font-size: clamp(.72rem,3.15vw,.88rem); min-height: 46px }
-  .feature { grid-template-columns: 1fr }
-  .feature img { height: 245px }
-  .feature strong { font-size: 1.34rem }
   .heading { margin-bottom: 28px }
   .split { width: 88% }
   h2 { font-size: clamp(1.35rem,6vw,1.8rem) }
@@ -186,7 +159,6 @@ dialog h3 { font-size: clamp(1.35rem,4vw,1.85rem); overflow-wrap: anywhere }
 @media (max-width: 370px) {
   .bar .btn svg, .actions svg { display: none }
   .btn { font-size: .78rem }
-  .feature > span { padding: 22px 14px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
@@ -195,4 +167,188 @@ dialog h3 { font-size: clamp(1.35rem,4vw,1.85rem); overflow-wrap: anywhere }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important }
+}
+
+[hidden] { display: none !important }
+.panel-label {
+  font: 650 .87rem/1.45 Merriweather, Georgia, serif;
+  letter-spacing: .025em;
+}
+.panel-label svg { vertical-align: middle; margin-right: .35em }
+.panel-action {
+  display: inline-flex; align-items: center; gap: .7em;
+  width: fit-content; font-size: .93rem; font-weight: 700;
+}
+.course-banner, .booking-banner {
+  display: grid; width: min(100%, 1040px); margin-inline: auto;
+  border-radius: 26px; overflow: hidden; text-align: left;
+}
+.course-banner {
+  grid-template-columns: 55% 45%;
+  background: url(../img/ondas.svg) center / cover, #214e50;
+  color: #fff;
+}
+.course-banner-copy {
+  display: grid; align-content: center; justify-items: start;
+  gap: 21px; padding: clamp(24px, 6vw, 74px);
+  background: linear-gradient(90deg, #214e50 15%, #214e50dd 68%, #214e5055);
+}
+.course-banner strong {
+  font: 500 clamp(1.65rem, 3.2vw, 3.2rem)/1.13 var(--display);
+  text-wrap: balance;
+}
+.course-banner .panel-action {
+  background: #effaf7; color: var(--ink); padding: .67em 1em; border-radius: 6px;
+  transition: background-color .2s;
+}
+.course-banner:hover .panel-action { background: #cde8e3 }
+.course-banner-photo {
+  min-height: 350px; position: relative; display: block;
+  border-radius: 44% 0 0 44% / 55% 0 0 45%; overflow: hidden;
+  border-left: 2px solid #d4eeea;
+}
+.course-banner-photo img, .booking-photo {
+  height: 100%; object-position: 50% 28%;
+}
+.course-banner-photo img { position: absolute; inset: 0 }
+
+.booking-banner {
+  grid-template-columns: 39% 61%; border: 1px solid var(--line);
+  background: white; color: var(--ink); text-decoration: none;
+}
+.booking-photo {
+  align-self: stretch; aspect-ratio: 1 / 1; min-height: 100%;
+  border-radius: 0 38% 38% 0 / 0 55% 45% 0;
+}
+.booking-copy {
+  display: grid; justify-items: start; align-content: center;
+  gap: 18px; padding: clamp(24px, 5vw, 64px);
+}
+.booking-copy h3 { font-size: clamp(1.55rem, 2.65vw, 2.55rem); text-wrap: initial }
+.booking-location { font-size: .95rem }
+.booking-banner:hover { text-decoration: none }
+.booking-banner:hover .btn { background: var(--ink); transform: translateY(-2px) }
+
+.course-dialog {
+  width: min(92%, 790px); max-height: min(91vh, 91dvh);
+  background: #f6fbfa; box-shadow: 0 20px 85px #10262866;
+}
+.course-dialog-grid { display: grid; grid-template-columns: 39% 61% }
+.course-dialog-photo { height: 100%; object-position: 50% 25% }
+.course-dialog-copy {
+  position: relative; display: grid; align-content: center; justify-items: start;
+  gap: 19px; padding: clamp(56px, 6vw, 75px) clamp(20px, 4vw, 48px) clamp(25px, 4vw, 48px);
+}
+.course-dialog-copy .close { border: 1px solid var(--line) }
+.course-dialog-copy h3 { font-size: clamp(1.5rem, 3.25vw, 2.5rem); text-wrap: initial }
+.course-dialog-copy > p:not(.panel-label) { font-size: .94rem }
+
+.testimonials-placeholder, .testimonial-toolbar, .testimonial-viewport, .testimonial-dots {
+  width: min(100%, 1040px); margin-inline: auto;
+}
+.testimonials-placeholder {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: 24px; padding: clamp(18px, 4vw, 36px); border: 1px solid var(--line);
+  background: #f6fbfa; border-radius: 20px;
+}
+.testimonials-placeholder img {
+  width: 65px; border-radius: 50%; border: 1px solid var(--line);
+}
+.testimonials-placeholder p + p { margin-top: 4px; font-size: .89rem }
+.testimonial-toolbar, .testimonial-arrows, .testimonial-dots {
+  display: flex; align-items: center; gap: 8px;
+}
+.testimonial-toolbar { justify-content: space-between; margin-bottom: 12px }
+.testimonial-toolbar button, .testimonial-dots button {
+  min-width: 44px; min-height: 44px; border: 1px solid var(--line);
+  border-radius: 22px; background: var(--mist);
+}
+.testimonial-toolbar button:hover, .testimonial-dots button:hover,
+.testimonial-dots button[aria-current] { background: var(--ink); color: #fff }
+.testimonial-pause { font-size: .78rem; padding-inline: .75rem }
+.testimonial-pause[aria-pressed=true] { border-color: var(--ink); text-decoration: underline }
+.testimonial-viewport { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin }
+.testimonial-track { display: flex; gap: 16px }
+.testimonial-slide { flex: 0 0 min(82%, 340px); margin: 0 }
+[data-slide-count="1"] .testimonial-slide { flex-basis: min(100%, 470px); margin: auto }
+.testimonial-open {
+  display: grid; place-items: center; height: clamp(185px, 26vw, 245px);
+  background: var(--mist); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px;
+}
+.testimonial-open:focus-visible { outline-offset: -4px }
+.testimonial-open img { width: 100%; height: 100%; min-height: 0; object-fit: contain }
+.testimonial-dots { justify-content: center; flex-wrap: wrap; margin-top: 12px }
+.testimonial-dots button::after {
+  content: ""; display: block; width: 8px; height: 8px; margin: auto;
+  border-radius: 50%; background: currentColor;
+}
+.testimonial-dialog { width: min(94%, 860px); padding: 58px 16px 16px }
+.testimonial-dialog img { width: 100%; max-height: 74dvh; object-fit: contain }
+
+.offer {
+  background: url(../img/ondas.svg) center / cover, #dff0ec;
+}
+.offer-grid {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(18px, 3vw, 38px); max-width: 1040px;
+}
+.offer-portrait {
+  display: grid; grid-template-rows: 1fr auto; margin: 0;
+  background: var(--ink); border-radius: 48% 48% 18px 18px / 28% 28% 18px 18px;
+  color: white; overflow: hidden;
+}
+.offer-portrait img { height: 100%; min-height: 0; object-position: center 33% }
+.offer-portrait figcaption {
+  padding: 14px 24px; display: flex; gap: .25em 14px; flex-wrap: wrap;
+  justify-content: space-between; font-size: .85rem;
+}
+.offer-card {
+  display: grid; align-content: center; gap: 16px; min-width: 0;
+  background: #f8fcfb; border: 1px solid var(--line); border-radius: 22px;
+  padding: clamp(22px, 4vw, 48px);
+}
+.offer-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.85rem); text-wrap: initial }
+.offer-price { border-top: 1px solid var(--line); padding-top: 17px; margin-top: 6px }
+.offer-price > .panel-label { color: var(--teal) }
+.installments {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .55rem;
+  font-size: clamp(.98rem, 1.9vw, 1.2rem); line-height: 1.3; color: var(--ink);
+}
+.installments strong { font-size: clamp(1.85rem, 5vw, 3.5rem); font-weight: 750 }
+.offer-checkout { display: grid; gap: 11px; font-size: .88rem }
+.offer-checkout button:disabled {
+  background: #e1eeeb; border-color: #b5d1ce; color: #355e5e;
+  cursor: default; transform: none;
+}
+.offer-checkout a { justify-self: start }
+
+@media (max-width: 800px) {
+  .course-banner { grid-template-columns: 59% 41% }
+  .course-banner-photo { min-height: 280px }
+  .booking-copy { gap: 13px }
+  .testimonials-placeholder { grid-template-columns: auto 1fr }
+  .testimonials-placeholder a { grid-column: 2 }
+}
+@media (max-width: 600px) {
+  .course-banner, .booking-banner, .offer-grid, .course-dialog-grid { grid-template-columns: 1fr }
+  .course-banner-photo {
+    grid-row: 1; min-height: 0; aspect-ratio: 16/10;
+    border-left: 0; border-bottom: 2px solid #d4eeea;
+    border-radius: 0 0 50% 34% / 0 0 19% 11%;
+  }
+  .course-banner-copy { gap: 14px; background: #214e50d9 }
+  .booking-photo {
+    aspect-ratio: 16/9; min-height: 0; object-position: 50% 26%;
+    border-radius: 0 0 50% 28% / 0 0 13% 8%;
+  }
+  .booking-copy { padding: 22px }
+  .course-dialog-photo { max-height: min(26dvh, 185px); object-position: 50% 20% }
+  .course-dialog-copy { padding: 20px; gap: 12px; position: static }
+  .course-dialog-copy .close { z-index: 1 }
+  .testimonials-placeholder { gap: 12px }
+  .testimonials-placeholder img { width: 45px }
+  .testimonial-toolbar { flex-wrap: wrap }
+  .offer-portrait { max-width: 440px; width: 100%; justify-self: center }
+  .offer-portrait img { aspect-ratio: 5/4; object-position: center 20% }
 }
