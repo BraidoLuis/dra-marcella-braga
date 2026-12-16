@@ -64,12 +64,18 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="chat" viewBox="0 0 24 24"><path d="M3.9 17A10 10 0 1 1 7 20.7L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6q-3 2 0 7t8 5q3-1 2-3l-3-1.6-1.6 1.5q-3-1.3-4.1-4.2L11 9 9.6 6Z"/></symbol>
   </svg>
-  <header>
+  <header class="site-header">
     <div class="wrap bar">
       <a href="#inicio" class="brand"><img src="assets/img/logo.png" alt="Dra. Marcella Braga — Início" width="402" height="206"></a>
       <button class="toggle" aria-label="Menu de navegação" aria-expanded="false" aria-controls="menu"><span></span></button>
-      <nav id="menu" aria-label="Principal"><a href="#cursos">Cursos</a><a href="#agendamentos">Agendamentos</a><a href="#sobre">Sobre</a><a href="#depoimentos">Depoimentos</a></nav>
-      <a class="btn" href="#agendamentos"><svg aria-hidden="true"><use href="#calendar"/></svg>Agendar consulta</a>
+      <nav id="menu" aria-label="Principal">
+        <a href="#cursos">Cursos</a>
+        <a href="#agendamentos">Agendamentos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a class="btn menu-booking" href="#agendamentos"><svg aria-hidden="true"><use href="#calendar"/></svg>Agendar consulta</a>
+      </nav>
+      <a class="btn header-booking" href="#agendamentos"><svg aria-hidden="true"><use href="#calendar"/></svg>Agendar consulta</a>
     </div>
   </header>
   <main id="principal">
@@ -109,7 +115,22 @@
             <button class="close" type="button" aria-label="Fechar resumo do curso" autofocus>×</button>
             <p class="panel-label">Formação veterinária</p>
             <h3 id="nome">Aperfeiçoamento em Dermatologia</h3>
-            <p id="resumo-descricao">Um curso para aprofundar seus conhecimentos sobre a pele de cães e gatos, com a Dra. Marcella Braga.</p>
+            <p id="resumo-descricao">Aprofunde seus conhecimentos em dermatologia veterinária de cães e gatos com a Dra. Marcella Braga.</p>
+            <dl class="course-dialog-info">
+              <div>
+                <dt>Área de estudo</dt>
+                <dd>Dermatologia de pequenos animais, com foco em cães e gatos.</dd>
+              </div>
+              <div>
+                <dt>Para quem</dt>
+                <dd>Quem já estuda ou atua em medicina veterinária e quer se aprofundar na área.</dd>
+              </div>
+              <div>
+                <dt>Quem ministra</dt>
+                <dd>Dra. Marcella Braga, médica veterinária e professora universitária e de pós-graduação.</dd>
+              </div>
+            </dl>
+            <p class="course-dialog-note">Para consultar a ementa e o formato das aulas, fale com a Dra. Marcella pelo WhatsApp na seção do curso.</p>
             <a class="btn" href="#curso">Ver detalhes do curso <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>

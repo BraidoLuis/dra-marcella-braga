@@ -40,6 +40,9 @@ a:hover { color: #116762; text-decoration: underline }
 .skip:focus { top: 8px; left: 8px }
 .wrap { width: min(86%, 1180px); margin-inline: auto }
 header { position: relative; z-index: 2; background: white }
+html:has(.site-header) { scroll-padding-top: 115px }
+.site-header { position: sticky; top: 0; border-bottom: 1px solid #aac7cb60 }
+.bar .menu-booking { display: none }
 .bar, nav, footer, .actions {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
@@ -63,7 +66,7 @@ nav a, footer a, .btn { text-decoration: none }
 .hero { background: url(../img/ondas.svg) center/100% 100% no-repeat, linear-gradient(105deg,#f6fcfb,#e5f5f2 60%,#c4e4df); overflow: hidden }
 .hero-grid {
   display: grid; grid-template-columns: 53% 44%; gap: 3%; align-items: center;
-  padding-block: clamp(60px,5vw,82px);
+  padding-block: clamp(44px,4.5vw,68px);
 }
 .signature {
   display: flex; gap: 15px; align-items: center; color: var(--teal);
@@ -80,22 +83,22 @@ h1 {
 }
 .copy > p:not(.signature) { font-size: clamp(1rem,1.32vw,1.17rem); max-width: 29em }
 .actions { justify-content: flex-start; gap: 16px; margin-top: 32px }
-.portrait { position: relative; aspect-ratio: 1; border-radius: 50% }
-.portrait::before, .portrait::after {
-  content: ""; position: absolute; inset: -2.8%; border-radius: inherit; border: 1px solid #649d9c;
+.portrait { position: relative; aspect-ratio: 1 }
+.portrait::before {
+  content: ""; position: absolute; inset: 10px -10px -10px 10px;
+  border: 1px solid #649d9c;
 }
-.portrait::after { inset: -1% -4% -4% 0; border-color: #ffffffde }
 .portrait img {
-  height: 100%; position: absolute; border-radius: inherit;
-  object-position: center 28%; border: 5px solid white;
+  height: 100%; position: absolute;
+  object-position: center 28%; border: 4px solid white;
 }
-.block { padding-block: clamp(60px,6vw,100px); scroll-margin-top: 12px }
-.heading { text-align: center; margin-bottom: 40px }
+.block { padding-block: clamp(36px,4.25vw,64px); scroll-margin-top: 12px }
+.heading { text-align: center; margin-bottom: 30px }
 .heading::after { content: ""; display: block; width: 74px; height: 2px; margin: 18px auto 0; background: #80aeac }
 .tint { background: var(--mist) }
 .split { display: grid; grid-template-columns: 41% 1fr; gap: 9%; align-items: center; max-width: 1030px }
 .split p { margin-block: 22px }
-.split img { aspect-ratio: 1/1.14; border-radius: 48% 48% 18px 18px; object-position: center 28% }
+.split img { aspect-ratio: 1/1.14; object-position: center 28%; box-shadow: 8px 8px 0 var(--mist) }
 footer { padding-block: 55px }
 footer nav, address { display: grid; gap: 8px; font-style: normal }
 html:has(dialog[open]) { overflow: hidden }
@@ -125,10 +128,16 @@ dialog::backdrop { background: #112f31b8 }
   .toggle span { width: 24px; height: 2px; background: currentColor; box-shadow: 0 7px,0 -7px }
   .toggle[aria-expanded=true] span { box-shadow: none; transform: rotate(45deg) }
   .toggle[aria-expanded=true] span::after { content: ""; display: block; height: 2px; background: currentColor; transform: rotate(90deg) }
-  .bar .btn { margin-left: auto }
+  html:has(.site-header) { scroll-padding-top: 83px }
+  .bar .header-booking { display: none }
+  .bar .menu-booking {
+    display: inline-flex; justify-self: start; margin: 6px 0;
+    padding: 10px 16px; min-height: 46px;
+  }
   #menu {
     position: absolute; top: 100%; left: 0; width: 100%; background: white;
     display: none; box-shadow: 0 16px 22px #214e5017; padding: 12px 5%; gap: 0;
+    max-height: calc(100dvh - 84px); overflow-y: auto;
   }
   #menu a { padding-block: 13px }
   .toggle[aria-expanded=true] + #menu { display: grid }
@@ -144,20 +153,19 @@ dialog::backdrop { background: #112f31b8 }
 }
 @media (max-width: 600px) {
   .bar { gap: 6px }
-  .bar .btn { font-size: .76rem; padding: 9px 10px; min-height: 42px }
   .bar .brand { width: 31vw }
   .signature { font-size: .9rem; gap: 10px }
   .signature::before, .signature::after { width: 27px }
   .copy > p:not(.signature) { font-size: .94rem; line-height: 1.7 }
   .actions .btn { padding-inline: 9px; gap: 6px; font-size: clamp(.72rem,3.15vw,.88rem); min-height: 46px }
-  .heading { margin-bottom: 28px }
+  .heading { margin-bottom: 22px }
   .split { width: 88% }
   h2 { font-size: clamp(1.35rem,6vw,1.8rem) }
   footer { flex-direction: column; text-align: center }
   footer a { padding: 5px }
 }
 @media (max-width: 370px) {
-  .bar .btn svg, .actions svg { display: none }
+  .actions svg { display: none }
   .btn { font-size: .78rem }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -181,7 +189,7 @@ dialog::backdrop { background: #112f31b8 }
 }
 .course-banner, .booking-banner {
   display: grid; width: min(100%, 1040px); margin-inline: auto;
-  border-radius: 26px; overflow: hidden; text-align: left;
+  overflow: hidden; text-align: left;
 }
 .course-banner {
   grid-template-columns: 55% 45%;
@@ -204,8 +212,7 @@ dialog::backdrop { background: #112f31b8 }
 .course-banner:hover .panel-action { background: #cde8e3 }
 .course-banner-photo {
   min-height: 350px; position: relative; display: block;
-  border-radius: 44% 0 0 44% / 55% 0 0 45%; overflow: hidden;
-  border-left: 2px solid #d4eeea;
+  overflow: hidden; border-left: 4px solid #aac7cb;
 }
 .course-banner-photo img, .booking-photo {
   height: 100%; object-position: 50% 28%;
@@ -218,7 +225,7 @@ dialog::backdrop { background: #112f31b8 }
 }
 .booking-photo {
   align-self: stretch; aspect-ratio: 1 / 1; min-height: 100%;
-  border-radius: 0 38% 38% 0 / 0 55% 45% 0;
+  border-right: 4px solid var(--line);
 }
 .booking-copy {
   display: grid; justify-items: start; align-content: center;
@@ -230,18 +237,23 @@ dialog::backdrop { background: #112f31b8 }
 .booking-banner:hover .btn { background: var(--ink); transform: translateY(-2px) }
 
 .course-dialog {
-  width: min(92%, 790px); max-height: min(91vh, 91dvh);
+  width: min(92%, 910px); max-height: min(91vh, 91dvh); border-radius: 0;
   background: #f6fbfa; box-shadow: 0 20px 85px #10262866;
 }
-.course-dialog-grid { display: grid; grid-template-columns: 39% 61% }
+.course-dialog-grid { display: grid; grid-template-columns: 37% 63% }
 .course-dialog-photo { height: 100%; object-position: 50% 25% }
 .course-dialog-copy {
   position: relative; display: grid; align-content: center; justify-items: start;
-  gap: 19px; padding: clamp(56px, 6vw, 75px) clamp(20px, 4vw, 48px) clamp(25px, 4vw, 48px);
+  gap: 13px; padding: 55px clamp(20px, 4vw, 44px) clamp(25px, 4vw, 36px);
 }
 .course-dialog-copy .close { border: 1px solid var(--line) }
 .course-dialog-copy h3 { font-size: clamp(1.5rem, 3.25vw, 2.5rem); text-wrap: initial }
 .course-dialog-copy > p:not(.panel-label) { font-size: .94rem }
+.course-dialog-info { width: 100%; margin: 0; font-size: .88rem; line-height: 1.55 }
+.course-dialog-info div { padding-block: 8px; border-top: 1px solid var(--line) }
+.course-dialog-info dt { color: var(--ink); font-weight: 700 }
+.course-dialog-info dd { margin: 2px 0 0 }
+.course-dialog-copy .course-dialog-note { font-size: .84rem }
 
 .testimonials-placeholder, .testimonial-toolbar, .testimonial-viewport, .testimonial-dots {
   width: min(100%, 1040px); margin-inline: auto;
@@ -295,7 +307,7 @@ dialog::backdrop { background: #112f31b8 }
 }
 .offer-portrait {
   display: grid; grid-template-rows: 1fr auto; margin: 0;
-  background: var(--ink); border-radius: 48% 48% 18px 18px / 28% 28% 18px 18px;
+  background: var(--ink);
   color: white; overflow: hidden;
 }
 .offer-portrait img { height: 100%; min-height: 0; object-position: center 33% }
@@ -305,23 +317,23 @@ dialog::backdrop { background: #112f31b8 }
 }
 .offer-card {
   display: grid; align-content: center; gap: 16px; min-width: 0;
-  background: #f8fcfb; border: 1px solid var(--line); border-radius: 22px;
+  background: #f8fcfb; border: 1px solid var(--line); text-align: center;
   padding: clamp(22px, 4vw, 48px);
 }
-.offer-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.85rem); text-wrap: initial }
+.offer-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.85rem) }
 .offer-price { border-top: 1px solid var(--line); padding-top: 17px; margin-top: 6px }
 .offer-price > .panel-label { color: var(--teal) }
 .installments {
-  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .55rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: .55rem;
   font-size: clamp(.98rem, 1.9vw, 1.2rem); line-height: 1.3; color: var(--ink);
 }
 .installments strong { font-size: clamp(1.85rem, 5vw, 3.5rem); font-weight: 750 }
-.offer-checkout { display: grid; gap: 11px; font-size: .88rem }
+.offer-checkout { display: grid; justify-items: center; gap: 11px; font-size: .88rem }
 .offer-checkout button:disabled {
   background: #e1eeeb; border-color: #b5d1ce; color: #355e5e;
   cursor: default; transform: none;
 }
-.offer-checkout a { justify-self: start }
+
 
 @media (max-width: 800px) {
   .course-banner { grid-template-columns: 59% 41% }
@@ -334,16 +346,15 @@ dialog::backdrop { background: #112f31b8 }
   .course-banner, .booking-banner, .offer-grid, .course-dialog-grid { grid-template-columns: 1fr }
   .course-banner-photo {
     grid-row: 1; min-height: 0; aspect-ratio: 16/10;
-    border-left: 0; border-bottom: 2px solid #d4eeea;
-    border-radius: 0 0 50% 34% / 0 0 19% 11%;
+    border-left: 0; border-bottom: 4px solid var(--line);
   }
   .course-banner-copy { gap: 14px; background: #214e50d9 }
   .booking-photo {
     aspect-ratio: 16/9; min-height: 0; object-position: 50% 26%;
-    border-radius: 0 0 50% 28% / 0 0 13% 8%;
+    border-right: 0; border-bottom: 4px solid var(--line);
   }
   .booking-copy { padding: 22px }
-  .course-dialog-photo { max-height: min(26dvh, 185px); object-position: 50% 20% }
+  .course-dialog-photo { height: min(20dvh, 148px); object-position: 50% 22% }
   .course-dialog-copy { padding: 20px; gap: 12px; position: static }
   .course-dialog-copy .close { z-index: 1 }
   .testimonials-placeholder { gap: 12px }
@@ -351,4 +362,21 @@ dialog::backdrop { background: #112f31b8 }
   .testimonial-toolbar { flex-wrap: wrap }
   .offer-portrait { max-width: 440px; width: 100%; justify-self: center }
   .offer-portrait img { aspect-ratio: 5/4; object-position: center 20% }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:hover, :focus-visible, :active) {
+    animation: button-sway 4s ease-in-out infinite;
+  }
+  .course-banner:hover .panel-action, .course-banner:focus-visible .panel-action,
+  .booking-banner:hover .btn, .booking-banner:focus-visible .btn {
+    animation: none;
+  }
+  @keyframes button-sway {
+    0%, 20%, 100% { rotate: 0deg }
+    4% { rotate: -6deg }
+    8% { rotate: 6deg }
+    12% { rotate: -3deg }
+    16% { rotate: 2deg }
+  }
 }
