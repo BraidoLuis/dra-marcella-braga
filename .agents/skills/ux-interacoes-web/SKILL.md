@@ -13,4 +13,4 @@ description: Revisa e implementa interações, estados de componentes e animaç�
 
 ## Aplicação no site da Dra. Marcella
 
-Use a paleta verde-água e as tipografias do site. Destaque cursos e agendamentos pelo feedback do banner e da chamada. Mantenha o balanço configurado de quatro segundos e seis graus nos botões fora do cabeçalho. Preserve a compra desativada enquanto faltar o link oficial e o estado da seção de depoimentos enquanto faltar conteúdo aprovado.
+Use a paleta verde-água e as tipografias do site. Destaque cursos e agendamentos pelo feedback do banner e da chamada. Mantenha o balanço configurado de quatro segundos e seis graus nos botões fora do cabeçalho e do rodapé. Preserve a compra desativada enquanto faltar o link oficial e o estado da seção de depoimentos enquanto faltar conteúdo aprovado.

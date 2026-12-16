@@ -42,14 +42,32 @@ a:focus-visible { text-decoration: underline }
 .skip:focus { top: 8px; left: 8px }
 .wrap { width: min(86%, 1180px); margin-inline: auto }
 header { position: relative; z-index: 2; background: white }
-html:has(.site-header) { scroll-padding-top: 115px }
+html:has(.site-header) { scroll-padding-top: 85px }
 .site-header { position: sticky; top: 0; border-bottom: 1px solid #aac7cb60 }
 .bar .menu-booking { display: none }
 .bar, nav, .actions {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .bar { padding-block: 12px }
-.brand { width: clamp(145px, 12vw, 176px); display: block }
+.brand {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr);
+  gap: 9px; align-items: center; width: min(240px, 100%); text-decoration: none;
+}
+.brand:hover, .brand:focus-visible { text-decoration: none }
+.brand-copy { display: grid; gap: 2px }
+.brand-wordmark {
+  position: relative; display: block; aspect-ratio: 402 / 66;
+  /* Mantém a assinatura e recorta a legenda rasterizada, inclusive junto ao descendente do g. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 85% 100%, 85% 83%, 0 83%);
+}
+.brand-wordmark img {
+  position: absolute; inset: 0; height: 100%;
+  object-fit: cover; object-position: center 93.6%;
+}
+.brand-specialty {
+  color: var(--ink); font: 650 .75rem/1.3 Merriweather, Georgia, serif;
+}
+.bar .brand { width: clamp(190px, 23vw, 240px) }
 nav { gap: clamp(24px, 3.5vw, 64px) }
 nav, .btn { font-size: .935rem; font-weight: 500 }
 nav a, .btn { text-decoration: none }
@@ -125,25 +143,46 @@ dialog::backdrop { background: #112f31b8 }
 }
 @media (max-width: 800px) {
   .bar { gap: 12px; padding-block: 9px }
-  .brand { width: 123px }
+  .bar .brand { width: min(235px, 100%); min-width: 0 }
   .toggle {
-    display: grid; place-items: center; width: 44px; height: 44px; order: 3;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    flex: 0 0 94px; min-height: 44px; padding: 7px;
+    background: var(--mist); border: 1px solid var(--line); border-radius: 8px;
+    font-size: .8rem; font-weight: 700;
   }
-  .toggle span { width: 24px; height: 2px; background: currentColor; box-shadow: 0 7px,0 -7px }
-  .toggle[aria-expanded=true] span { box-shadow: none; transform: rotate(45deg) }
-  .toggle[aria-expanded=true] span::after { content: ""; display: block; height: 2px; background: currentColor; transform: rotate(90deg) }
+  .toggle-icon {
+    position: relative; width: 18px; height: 2px; background: currentColor;
+    box-shadow: 0 5px, 0 -5px;
+  }
+  .toggle[aria-expanded=true] .toggle-icon { box-shadow: none; transform: rotate(45deg) }
+  .toggle[aria-expanded=true] .toggle-icon::after {
+    content: ""; position: absolute; inset: 0; background: currentColor; transform: rotate(90deg);
+  }
   html:has(.site-header) { scroll-padding-top: 83px }
   .bar .header-booking { display: none }
   .bar .menu-booking {
-    display: inline-flex; justify-self: start; margin: 6px 0;
+    display: inline-flex; width: 100%; margin-top: 10px;
     padding: 10px 16px; min-height: 46px;
   }
   #menu {
-    position: absolute; top: 100%; left: 0; width: 100%; background: white;
-    display: none; box-shadow: 0 16px 22px #214e5017; padding: 12px 5%; gap: 0;
-    max-height: calc(100dvh - 84px); overflow-y: auto;
+    position: absolute; top: calc(100% + 6px); right: 4.5%;
+    width: min(91%, 390px); background: #f9fcfb;
+    display: none; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 12px 30px #214e502b; padding: 8px 14px 14px; gap: 0;
+    grid-template-columns: minmax(0, 1fr); align-items: stretch;
+    max-height: calc(100dvh - 84px); overflow-y: auto; overscroll-behavior: contain;
   }
-  #menu a { padding-block: 13px }
+  #menu a:not(.btn) {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 47px; padding: 8px 6px; border-bottom: 1px solid #aac7cb70;
+  }
+  #menu a:not(.btn)::after {
+    position: static; content: ""; width: 7px; height: 7px;
+    background: transparent; border-top: 1px solid; border-right: 1px solid;
+    transform: rotate(45deg); margin-inline: 12px 5px;
+  }
+  #menu a:not(.btn):is(:hover, :focus-visible)::after { transform: rotate(45deg) }
+  #menu a:not(.btn):is(:hover, :focus-visible, :active) { background: var(--mist) }
   .toggle[aria-expanded=true] + #menu { display: grid }
   .hero-grid { display: flex; flex-direction: column; gap: 42px; padding-block: 44px; text-align: center }
   .signature, .actions { justify-content: center }
@@ -156,7 +195,7 @@ dialog::backdrop { background: #112f31b8 }
 }
 @media (max-width: 600px) {
   .bar { gap: 6px }
-  .bar .brand { width: 31vw }
+
   .signature { font-size: .9rem; gap: 10px }
   .signature::before, .signature::after { width: 27px }
   .copy > p:not(.signature) { font-size: .94rem; line-height: 1.7 }
@@ -166,6 +205,8 @@ dialog::backdrop { background: #112f31b8 }
   h2 { font-size: clamp(1.35rem,6vw,1.8rem) }
 }
 @media (max-width: 370px) {
+  .bar .brand { grid-template-columns: 33px minmax(0, 1fr); gap: 6px }
+  .toggle { flex-basis: 82px }
   .actions svg { display: none }
   .btn { font-size: .78rem }
 }
@@ -366,8 +407,7 @@ dialog::backdrop { background: #112f31b8 }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:hover, :focus-visible, :active),
-  .footer-whatsapp:not(:hover, :focus-visible, :active) {
+  main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:hover, :focus-visible, :active) {
     animation: button-sway 4s ease-in-out infinite;
   }
   .course-banner:is(:hover, :focus-visible, :active) .panel-action,
@@ -390,7 +430,12 @@ dialog::backdrop { background: #112f31b8 }
   padding-block: clamp(30px, 4vw, 55px);
 }
 .footer-brand { display: grid; justify-items: start; gap: 11px }
-.footer-brand .brand { display: grid; width: 174px; padding: 10px 13px; background: white }
+.footer-brand .brand { width: min(100%, 258px) }
+.footer-brand .brand img {
+  filter: grayscale(1) invert(1) brightness(1.95);
+}
+.footer-brand .brand-symbol, .footer-brand .brand-wordmark { mix-blend-mode: screen }
+.footer-brand .brand-specialty { color: #d5ece8 }
 .footer-brand p { max-width: 27ch }
 .footer-brand p:last-child { font-weight: 700; color: #c5e3df }
 .footer-nav, .footer-contact address {
@@ -429,16 +474,14 @@ dialog::backdrop { background: #112f31b8 }
 }
 
 /* Feedback de controles. O conteúdo estático mantém a aparência de leitura. */
-#menu a:not(.btn), .footer-nav a {
-  position: relative;
-}
-#menu a:not(.btn)::after, .footer-nav a::after {
+.footer-nav a { position: relative }
+.footer-nav a::after {
   content: ""; position: absolute; left: 0; bottom: -.12em;
   width: 100%; height: 2px; background: currentColor;
   transform: scaleX(0); transform-origin: left;
   pointer-events: none; transition: transform var(--feedback-soft);
 }
-#menu a:not(.btn):focus-visible::after, .footer-nav a:focus-visible::after {
+.footer-nav a:focus-visible::after {
   transform: scaleX(1);
 }
 #menu a:not(.btn):focus-visible, .footer-nav a:focus-visible { text-decoration: none }
@@ -470,7 +513,7 @@ dialog::backdrop { background: #112f31b8 }
   a:hover { color: #116762; text-decoration: underline }
   .site-footer a:hover { color: white }
   #menu a:not(.btn):hover, .footer-nav a:hover, .booking-banner:hover { text-decoration: none }
-  #menu a:not(.btn):hover::after, .footer-nav a:hover::after { transform: scaleX(1) }
+  .footer-nav a:hover::after { transform: scaleX(1) }
   .btn:not(:disabled):hover {
     color: white; background: var(--ink); text-decoration: none;
     box-shadow: 0 3px 9px #214e502b;
@@ -501,4 +544,19 @@ dialog::backdrop { background: #112f31b8 }
   .course-banner:hover .panel-action svg, .footer-legal a:hover svg {
     transform: translateX(3px);
   }
+}
+
+
+@media (min-width: 801px) {
+  #menu a:not(.btn) { position: relative }
+  #menu a:not(.btn)::after {
+    content: ""; position: absolute; left: 0; bottom: -.12em;
+    width: 100%; height: 2px; background: currentColor;
+    transform: scaleX(0); transform-origin: left;
+    pointer-events: none; transition: transform var(--feedback-soft);
+  }
+  #menu a:not(.btn):focus-visible::after { transform: scaleX(1) }
+}
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+  #menu a:not(.btn):hover::after { transform: scaleX(1) }
 }
