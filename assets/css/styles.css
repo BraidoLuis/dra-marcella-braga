@@ -112,12 +112,9 @@ h1 {
   font-size: clamp(2.65rem,5.65vw,5rem); line-height: 1.01;
   letter-spacing: -.035em; margin: 20px 0;
 }
-#titulo span {
-  display: inline-block; padding-bottom: .09em;
-  border-bottom: .075em solid #69b9a9;
-}
+.hero-specialty { color: #316e65 }
 .copy > p:not(.signature) { font-size: clamp(1.06rem,1.5vw,1.24rem); max-width: 25em }
-.actions { justify-content: flex-start; gap: 16px; margin-top: 32px }
+.actions { justify-content: flex-start; flex-wrap: wrap; gap: 14px; margin-top: 27px }
 .portrait { position: relative; aspect-ratio: 1 }
 .portrait::before {
   content: ""; position: absolute; inset: 10px -10px -10px 10px;
@@ -223,12 +220,16 @@ dialog::backdrop { background: #112f31b8 }
   #menu a:not(.btn):is(:hover, :focus-visible)::after { transform: rotate(45deg) }
   #menu a:not(.btn):is(:hover, :focus-visible, :active) { background: var(--mist) }
   .toggle[aria-expanded=true] + #menu { display: grid }
-  .hero-grid { display: flex; flex-direction: column; gap: 42px; padding-block: 44px; text-align: center }
+  .hero-grid {
+    display: flex; flex-direction: column; gap: 30px;
+    padding-block: clamp(28px, 6vw, 44px) 40px; text-align: center;
+  }
+  .hero .copy > p:not(.signature) { margin-inline: auto }
   .signature, .actions { justify-content: center }
   .signature::after { content: ""; width: 48px; height: 1px; background: #6e8688 }
   h1 { font-size: clamp(2.25rem,11.5vw,3.8rem); margin-block: 15px }
   .portrait { width: min(78vw,390px) }
-  .actions { margin-top: 24px }
+  .actions { margin-top: 21px }
   .about-layout { grid-template-columns: 1fr; gap: 26px; max-width: 550px }
   .about-portrait { width: min(100%, 480px); margin-inline: auto }
   .about-portrait img { aspect-ratio: 5 / 4 }
@@ -239,7 +240,7 @@ dialog::backdrop { background: #112f31b8 }
   .signature { font-size: .9rem; gap: 10px }
   .signature::before, .signature::after { width: 27px }
   .copy > p:not(.signature) { font-size: .94rem; line-height: 1.7 }
-  .actions .btn { padding-inline: 9px; gap: 6px; font-size: clamp(.72rem,3.15vw,.88rem); min-height: 46px }
+  .actions .btn { padding-inline: 9px; gap: 6px; font-size: clamp(.8rem,3.4vw,.91rem); min-height: 46px }
   .heading { margin-bottom: 22px }
   h2 { font-size: clamp(1.65rem,7.4vw,2.2rem) }
 }
@@ -286,9 +287,6 @@ dialog::backdrop { background: #112f31b8 }
 .booking-card img { object-fit: contain; aspect-ratio: 1642 / 958 }
 .booking-card:is(:focus-visible, :active) {
   border-color: var(--teal); box-shadow: 0 0 0 2px var(--line); text-decoration: none;
-}
-.booking-location {
-  max-width: 65ch; margin: 17px auto 0; text-align: center; font-size: .9rem;
 }
 @media (max-width: 740px) {
   .booking-cards { grid-template-columns: 1fr; max-width: 550px }
