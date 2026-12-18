@@ -231,7 +231,7 @@ dialog::backdrop { background: #112f31b8 }
   display: inline-flex; align-items: center; gap: .7em;
   width: fit-content; font-size: .93rem; font-weight: 700;
 }
-.course-banner, .booking-banner {
+.course-banner {
   display: grid; width: min(100%, 1040px); margin-inline: auto;
   overflow: hidden; text-align: left;
 }
@@ -258,27 +258,31 @@ dialog::backdrop { background: #112f31b8 }
   min-height: 350px; position: relative; display: block;
   overflow: hidden; border-left: 4px solid #aac7cb;
 }
-.course-banner-photo img, .booking-photo {
+.course-banner-photo img {
   height: 100%; object-position: 50% 28%;
 }
 .course-banner-photo img { position: absolute; inset: 0 }
 
-.booking-banner {
-  grid-template-columns: 39% 61%; border: 1px solid var(--line);
-  background: white; color: var(--ink); text-decoration: none;
+.booking-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px);
+  list-style: none; max-width: 1040px; margin: 0 auto; padding: 0;
 }
-.booking-photo {
-  align-self: stretch; aspect-ratio: 1 / 1; min-height: 100%;
-  border-right: 4px solid var(--line);
+.booking-card {
+  display: block; border: 1px solid var(--line); background: var(--mist);
+  text-decoration: none; transition: box-shadow var(--feedback-soft), border-color var(--feedback-fast);
 }
-.booking-copy {
-  display: grid; justify-items: start; align-content: center;
-  gap: 18px; padding: clamp(24px, 5vw, 64px);
+.booking-card img { object-fit: contain; aspect-ratio: 1642 / 958 }
+.booking-card:is(:focus-visible, :active) {
+  border-color: var(--teal); box-shadow: 0 0 0 2px var(--line); text-decoration: none;
 }
-.booking-copy h3 { font-size: clamp(1.55rem, 2.65vw, 2.55rem); text-wrap: initial }
-.booking-location { font-size: .95rem }
-.booking-banner:is(:focus-visible, :active), .course-banner:focus-visible { text-decoration: none }
-.booking-banner:is(:focus-visible, :active) .btn { background: var(--ink) }
+.booking-location {
+  max-width: 65ch; margin: 17px auto 0; text-align: center; font-size: .9rem;
+}
+@media (max-width: 740px) {
+  .booking-cards { grid-template-columns: 1fr; max-width: 550px }
+}
+
+.course-banner:focus-visible { text-decoration: none }
 
 .course-dialog {
   width: min(92%, 910px); max-height: min(91vh, 91dvh); border-radius: 0;
@@ -382,22 +386,16 @@ dialog::backdrop { background: #112f31b8 }
 @media (max-width: 800px) {
   .course-banner { grid-template-columns: 59% 41% }
   .course-banner-photo { min-height: 280px }
-  .booking-copy { gap: 13px }
   .testimonials-placeholder { grid-template-columns: auto 1fr }
   .testimonials-placeholder a { grid-column: 2 }
 }
 @media (max-width: 600px) {
-  .course-banner, .booking-banner, .offer-grid, .course-dialog-grid { grid-template-columns: 1fr }
+  .course-banner, .offer-grid, .course-dialog-grid { grid-template-columns: 1fr }
   .course-banner-photo {
     grid-row: 1; min-height: 0; aspect-ratio: 16/10;
     border-left: 0; border-bottom: 4px solid var(--line);
   }
   .course-banner-copy { gap: 14px; background: #214e50d9 }
-  .booking-photo {
-    aspect-ratio: 16/9; min-height: 0; object-position: 50% 26%;
-    border-right: 0; border-bottom: 4px solid var(--line);
-  }
-  .booking-copy { padding: 22px }
   .course-dialog-photo { height: min(20dvh, 148px); object-position: 50% 22% }
   .course-dialog-copy { padding: 20px; gap: 12px; position: static }
   .course-dialog-copy .close { z-index: 1 }
@@ -412,8 +410,7 @@ dialog::backdrop { background: #112f31b8 }
   main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:hover, :focus-visible, :active) {
     animation: button-sway 4s ease-in-out infinite;
   }
-  .course-banner:is(:hover, :focus-visible, :active) .panel-action,
-  .booking-banner:is(:hover, :focus-visible, :active) .btn {
+  .course-banner:is(:hover, :focus-visible, :active) .panel-action {
     animation: none;
   }
   @keyframes button-sway {
@@ -491,8 +488,7 @@ dialog::backdrop { background: #112f31b8 }
 .brand img, .course-banner-photo img {
   transition: transform var(--feedback-soft), opacity var(--feedback-fast);
 }
-.booking-photo { transition: filter var(--feedback-soft) }
-.booking-banner, .course-banner, .testimonial-open {
+.course-banner, .testimonial-open {
   transition: box-shadow var(--feedback-soft), border-color var(--feedback-fast),
               background-color var(--feedback-fast);
 }
@@ -514,7 +510,7 @@ dialog::backdrop { background: #112f31b8 }
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: #116762; text-decoration: underline }
   .site-footer a:hover { color: white }
-  #menu a:not(.btn):hover, .footer-nav a:hover, .booking-banner:hover { text-decoration: none }
+  #menu a:not(.btn):hover, .footer-nav a:hover { text-decoration: none }
   .footer-nav a:hover::after { transform: scaleX(1) }
   .btn:not(:disabled):hover {
     color: white; background: var(--ink); text-decoration: none;
@@ -522,17 +518,16 @@ dialog::backdrop { background: #112f31b8 }
   }
   .footer-contact .footer-whatsapp:hover { color: var(--ink); background: white }
   .brand:hover img { opacity: .85 }
-  .course-banner:hover, .booking-banner:hover { box-shadow: 0 10px 25px #214e5026 }
+  .course-banner:hover { box-shadow: 0 10px 25px #214e5026 }
+  .booking-card:hover { border-color: var(--teal); box-shadow: 0 10px 25px #214e5026; text-decoration: none }
   .course-banner:hover .panel-action { background: #cde8e3 }
-  .booking-banner:hover { background: #f5fbf9; border-color: #649d9c }
-  .booking-banner:hover .btn { background: var(--ink) }
   .toggle:hover, .close:hover { background: #d8ede8; color: var(--ink) }
   .testimonial-toolbar button:hover, .testimonial-dots button:hover { background: var(--ink); color: white }
   .testimonial-open:hover { background: #e4f3ef; border-color: var(--teal) }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a.btn:active, .booking-banner:active .btn, .course-banner:active .panel-action {
+  a.btn:active, .course-banner:active .panel-action {
     transform: scale(.98);
   }
 }
@@ -541,8 +536,7 @@ dialog::backdrop { background: #112f31b8 }
   .btn:not(:disabled, :active):hover { transform: translateY(-2px) }
   .brand:hover img { transform: translateY(-1px) }
   .course-banner:hover .course-banner-photo img { transform: scale(1.035) }
-  .booking-banner:hover .booking-photo { filter: saturate(1.08) }
-  .btn:hover svg, .booking-banner:hover .btn svg, .panel-action:hover svg,
+  .btn:hover svg, .panel-action:hover svg,
   .course-banner:hover .panel-action svg, .footer-legal a:hover svg {
     transform: translateX(3px);
   }

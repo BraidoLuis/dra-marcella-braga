@@ -54,13 +54,6 @@
     <symbol id="book" viewBox="0 0 24 24">
       <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
     </symbol>
-    <symbol id="paw" viewBox="0 0 48 48">
-      <ellipse cx="17" cy="10" rx="4" ry="6" transform="rotate(-12 17 10)"/>
-      <ellipse cx="31" cy="10" rx="4" ry="6" transform="rotate(12 31 10)"/>
-      <ellipse cx="7" cy="21" rx="3.8" ry="5.4" transform="rotate(-25 7 21)"/>
-      <ellipse cx="41" cy="21" rx="3.8" ry="5.4" transform="rotate(25 41 21)"/>
-      <path d="M24 20C17 20 9 32 9 36s3 8 9 6q6-2 12 0c6 2 9-2 9-6S31 20 24 20Z"/>
-    </symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="chat" viewBox="0 0 24 24"><path d="M3.9 17A10 10 0 1 1 7 20.7L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6q-3 2 0 7t8 5q3-1 2-3l-3-1.6-1.6 1.5q-3-1.3-4.1-4.2L11 9 9.6 6Z"/></symbol>
   </svg>
@@ -145,15 +138,21 @@
     <section id="agendamentos" class="block tint" aria-labelledby="agendamentos-titulo">
       <div class="wrap">
         <h2 class="heading" id="agendamentos-titulo">Faça um agendamento</h2>
-        <a class="booking-banner" href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20dermatologia%20e%20alergologia%20para%20o%20meu%20pet%20na%20Barra%20da%20Tijuca.%20Poderia%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F">
-          <img class="booking-photo" src="assets/img/atendimento.webp" width="1050" height="1575" alt="" loading="lazy">
-          <div class="booking-copy">
-            <p class="panel-label"><svg aria-hidden="true"><use href="#paw"/></svg> Atendimento para cães e gatos</p>
-            <h3>Consulta de dermatologia e alergologia</h3>
-            <p class="booking-location"><strong>Barra da Tijuca, Rio de Janeiro</strong><br>Av. das Américas, 7907</p>
-            <span class="btn"><svg aria-hidden="true"><use href="#chat"/></svg> Agendar pelo WhatsApp</span>
-          </div>
-        </a>
+        <ul class="booking-cards" role="list">
+          <li>
+            <a class="booking-card" href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20dermatologia%20e%20alergologia%20para%20meu%20pet.%20Poderia%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20na%20Barra%20da%20Tijuca%3F">
+              <img src="assets/img/card-agendamento-consulta.webp" width="1642" height="958" loading="lazy" decoding="async"
+                   alt="Consulta veterinária de dermatologia e alergologia para cães e gatos. Agendar consulta pelo WhatsApp.">
+            </a>
+          </li>
+          <li>
+            <a class="booking-card" href="https://wa.me/5521999641326?text=Ol%C3%A1%2C%20Dra.%20Marcella%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20como%20funciona%20a%20consultoria%20para%20m%C3%A9dicos-veterin%C3%A1rios%20sobre%20atendimento%20de%20casos%20de%20leishmaniose.%20Poderia%20me%20informar%20a%20disponibilidade%3F">
+              <img src="assets/img/card-consultoria-leishmaniose.webp" width="1642" height="958" loading="lazy" decoding="async"
+                   alt="Consultoria para veterinários sobre atendimento de casos de leishmaniose. Pedir consultoria pelo WhatsApp.">
+            </a>
+          </li>
+        </ul>
+        <p class="booking-location">Consultas presenciais na Av. das Américas, 7907, Barra da Tijuca, Rio de Janeiro.</p>
       </div>
     </section>
 
