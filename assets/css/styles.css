@@ -27,7 +27,7 @@
 * { box-sizing: border-box }
 body, h1, h2, h3, p { margin: 0 }
 img { display: block; width: 100%; height: auto; object-fit: cover }
-img, .portrait::before, .course-banner, .course-banner-photo, .booking-card, dialog,
+img, .portrait::before, .course-banner, .booking-card, dialog,
 .testimonials-placeholder, .testimonial-open, .offer-portrait, .offer-card {
   border-radius: var(--card-radius);
 }
@@ -273,34 +273,10 @@ dialog::backdrop { background: #112f31b8 }
   width: fit-content; font-size: .93rem; font-weight: 700;
 }
 .course-banner {
-  display: grid; width: min(100%, 1040px); margin-inline: auto;
-  overflow: hidden; text-align: left;
-  grid-template-columns: 55% 45%;
-  background: url(../img/ondas.svg) center / cover, #214e50;
-  color: #fff;
+  display: block; width: min(100%, 1040px); margin-inline: auto;
+  overflow: hidden; color: white; background: var(--ink); text-align: left;
 }
-.course-banner-copy {
-  display: grid; align-content: center; justify-items: start;
-  gap: 21px; padding: clamp(24px, 6vw, 74px);
-  background: linear-gradient(90deg, #214e50 15%, #214e50dd 68%, #214e5055);
-}
-.course-banner strong {
-  font: 400 clamp(1.7rem, 3.5vw, 3.1rem)/1.05 var(--display); letter-spacing: -.02em;
-  text-wrap: balance;
-}
-.course-banner .panel-action {
-  background: #effaf7; color: var(--ink); padding: .67em 1em; border-radius: 6px;
-  transition: background-color var(--feedback-fast), box-shadow var(--feedback-fast);
-}
-.course-banner:is(:focus-visible, :active) .panel-action { background: #cde8e3 }
-.course-banner-photo {
-  min-height: 350px; position: relative; display: block;
-  overflow: hidden; border-left: 4px solid #aac7cb;
-}
-.course-banner-photo img {
-  height: 100%; object-position: 50% 28%;
-}
-.course-banner-photo img { position: absolute; inset: 0 }
+.course-banner:active { filter: brightness(.94) }
 
 .booking-cards {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px);
@@ -320,8 +296,6 @@ dialog::backdrop { background: #112f31b8 }
 @media (max-width: 740px) {
   .booking-cards { grid-template-columns: 1fr; max-width: 550px }
 }
-
-.course-banner:focus-visible { text-decoration: none }
 
 .course-dialog {
   width: min(92%, 910px); max-height: 91dvh;
@@ -441,18 +415,11 @@ dialog::backdrop { background: #112f31b8 }
 
 @media (max-width: 800px) {
   .course-dialog-photo { object-fit: contain; background: #e5eeea }
-  .course-banner { grid-template-columns: 59% 41% }
-  .course-banner-photo { min-height: 280px }
   .testimonials-placeholder { grid-template-columns: auto 1fr }
   .testimonials-placeholder a { grid-column: 2 }
 }
 @media (max-width: 600px) {
-  .course-banner, .offer-grid, .course-dialog-grid { grid-template-columns: 1fr }
-  .course-banner-photo {
-    grid-row: 1; min-height: 0; aspect-ratio: 16/10;
-    border-left: 0; border-bottom: 4px solid var(--line);
-  }
-  .course-banner-copy { gap: 14px; background: #214e50d9 }
+  .offer-grid, .course-dialog-grid { grid-template-columns: 1fr }
   .course-dialog-photo {
     height: min(42dvh, 320px); object-position: center;
   }
@@ -467,9 +434,6 @@ dialog::backdrop { background: #112f31b8 }
 @media (prefers-reduced-motion: no-preference) {
   main :is(.btn, .panel-action, .offer-checkout a, button:not(.course-banner)):not(:disabled, :hover, :focus-visible, :active) {
     animation: button-sway 4s ease-in-out infinite;
-  }
-  .course-banner:is(:hover, :focus-visible, :active) .panel-action {
-    animation: none;
   }
   @keyframes button-sway {
     0%, 20%, 100% { rotate: 0deg }
@@ -543,7 +507,7 @@ dialog::backdrop { background: #112f31b8 }
 }
 #menu a:not(.btn):focus-visible, .footer-nav a:focus-visible { text-decoration: none }
 
-.brand img, .course-banner-photo img {
+.brand img {
   transition: transform var(--feedback-soft), opacity var(--feedback-fast);
 }
 .course-banner, .testimonial-open {
@@ -578,14 +542,13 @@ dialog::backdrop { background: #112f31b8 }
   .brand:hover img { opacity: .85 }
   .course-banner:hover { box-shadow: 0 10px 25px #214e5026 }
   .booking-card:hover { border-color: var(--teal); box-shadow: 0 10px 25px #214e5026; text-decoration: none }
-  .course-banner:hover .panel-action { background: #cde8e3 }
   .toggle:hover, .close:hover { background: #d8ede8; color: var(--ink) }
   .testimonial-toolbar button:hover, .testimonial-dots button:hover { background: var(--ink); color: white }
   .testimonial-open:hover { background: #e4f3ef; border-color: var(--teal) }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a.btn:active, .course-banner:active .panel-action {
+  a.btn:active {
     transform: scale(.98);
   }
 }
@@ -593,9 +556,8 @@ dialog::backdrop { background: #112f31b8 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled, :active):hover { transform: translateY(-2px) }
   .brand:hover img { transform: translateY(-1px) }
-  .course-banner:hover .course-banner-photo img { transform: scale(1.035) }
   .btn:hover svg, .panel-action:hover svg,
-  .course-banner:hover .panel-action svg, .footer-legal a:hover svg {
+  .footer-legal a:hover svg {
     transform: translateX(3px);
   }
 }
