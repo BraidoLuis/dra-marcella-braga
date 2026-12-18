@@ -97,9 +97,17 @@
 
     <section id="cursos" class="wrap block" aria-labelledby="cursos-titulo">
       <h2 class="heading" id="cursos-titulo">Conheça meus cursos</h2>
-      <button class="course-banner" type="button" aria-haspopup="dialog" aria-controls="resumo">
-        <img src="assets/img/banner-curso-marcella.webp" width="1922" height="818" loading="lazy" decoding="async"
-             alt="Aperfeiçoamento em Dermatologia. Conhecer o curso.">
+      <button class="course-banner" type="button" aria-haspopup="dialog" aria-controls="resumo"
+              aria-label="Aperfeiçoamento em Dermatologia. Conhecer o curso.">
+        <picture>
+          <source media="(max-width: 600px)" srcset="assets/img/curso.webp" width="900" height="1350">
+          <img src="assets/img/banner-curso-marcella.webp" width="1922" height="818" loading="lazy" decoding="async" alt="">
+        </picture>
+        <span class="course-card-mobile">
+          <span class="panel-label"><svg aria-hidden="true"><use href="#book"/></svg>Formação veterinária</span>
+          <strong>Aperfeiçoamento em Dermatologia</strong>
+          <span class="panel-action">Conhecer o curso <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </span>
       </button>
       <dialog id="resumo" class="course-dialog" aria-labelledby="nome" aria-describedby="resumo-descricao">
         <div class="course-dialog-dismiss">

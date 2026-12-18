@@ -313,6 +313,24 @@ dialog::backdrop { background: #112f31b8 }
   overflow: hidden; color: white; background: var(--ink); text-align: left;
 }
 .course-banner:active { filter: brightness(.94) }
+.course-card-mobile { display: none }
+@media (max-width: 600px) {
+  .course-banner { max-width: 440px }
+  .course-banner picture { display: block; border-bottom: 2px solid #a6e0cc }
+  .course-banner img {
+    aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; border-radius: 0;
+  }
+  .course-card-mobile {
+    display: grid; justify-items: start; gap: 12px; padding: clamp(18px, 5.5vw, 28px);
+    background: url(../img/ondas.svg) right bottom / cover no-repeat, var(--ink);
+  }
+  .course-card-mobile .panel-label { color: #d3f0e7 }
+  .course-card-mobile strong { font: 400 clamp(1.65rem, 6.9vw, 2.15rem)/1.08 var(--display) }
+  .course-card-mobile .panel-action {
+    min-height: 44px; padding: 8px 14px; border-radius: 8px;
+    background: #edf8f6; color: var(--ink);
+  }
+}
 
 .booking-cards {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px);
