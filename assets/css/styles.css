@@ -113,7 +113,11 @@ h1 {
   letter-spacing: -.035em; margin: 20px 0;
 }
 #titulo span {
-  background: linear-gradient(transparent 78%, var(--mint) 78% 90%, transparent 90%);
+  position: relative; z-index: 0; display: inline-block;
+}
+#titulo span::before {
+  content: ""; position: absolute; z-index: -1; inset: 54% -.07em .01em;
+  background: #a9e4d3; transform: rotate(-2deg);
 }
 .copy > p:not(.signature) { font-size: clamp(1.06rem,1.5vw,1.24rem); max-width: 25em }
 .actions { justify-content: flex-start; gap: 16px; margin-top: 32px }
@@ -130,9 +134,37 @@ h1 {
 .heading { text-align: center; margin-bottom: 30px }
 .heading::after { content: ""; display: block; width: 86px; height: 4px; margin: 14px auto 0; background: #64bba9; border-radius: 50%; rotate: -3deg }
 .tint { background: var(--mist) }
-.split { display: grid; grid-template-columns: 41% 1fr; gap: 9%; align-items: center; max-width: 1030px }
-.split p { margin-block: 22px }
-.split img { aspect-ratio: 1/1.14; object-position: center 28%; box-shadow: 8px 8px 0 var(--mist) }
+.about {
+  background: radial-gradient(ellipse at 100% 20%, #dff3ee, transparent 65%), #f5faf8;
+}
+.about-layout {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 7vw, 96px); align-items: center; max-width: 1030px;
+}
+.about-portrait { margin: 0; position: relative }
+.about-portrait img { aspect-ratio: 4 / 5; object-position: center 29% }
+.about-portrait figcaption {
+  position: absolute; inset: auto auto 14px 14px; padding: 6px 13px;
+  border-radius: var(--card-radius); background: var(--ink); color: #fff;
+  font-size: .82rem; font-weight: 700; letter-spacing: .06em;
+}
+.about-copy h2 {
+  font-size: clamp(1.95rem, 4.25vw, 3.8rem); text-wrap: initial; line-height: 1.13;
+}
+.about-name {
+  position: relative; isolation: isolate; display: table; margin-top: .15em;
+  padding-inline: .13em; color: var(--ink);
+}
+.about-name::before {
+  content: ""; position: absolute; z-index: -1; inset: .03em 0 -.06em;
+  border: 1px solid #4f8e83; background: #e0f3ec; transform: rotate(-2deg);
+}
+.about-intro { margin-top: 22px; font-size: 1.12rem; color: var(--ink) }
+.about-topics { margin: 22px 0 0 }
+.about-topics > div { padding-block: 12px; border-top: 1px solid #aac7cb }
+.about-topics dt { font-weight: 750; color: var(--ink) }
+.about-topics dd { margin: 3px 0 0 }
+
 html:has(dialog[open]) { overflow: hidden }
 dialog {
   border: 0; width: min(92%,500px); padding: 0;
@@ -149,7 +181,6 @@ dialog::backdrop { background: #112f31b8 }
   .bar nav { gap: 14px; font-size: .88rem }
   .btn, .bar .btn { padding-inline: 14px; font-size: .86rem }
   .actions { gap: 10px }
-  .split { gap: 6% }
 }
 @media (max-width: 800px) {
   .bar { gap: 12px; padding-block: 9px }
@@ -201,8 +232,9 @@ dialog::backdrop { background: #112f31b8 }
   h1 { font-size: clamp(2.25rem,11.5vw,3.8rem); margin-block: 15px }
   .portrait { width: min(78vw,390px) }
   .actions { margin-top: 24px }
-  .split { display: flex; flex-direction: column; gap: 34px; max-width: 550px }
-  .split img { width: min(100%,390px); aspect-ratio: 1 }
+  .about-layout { grid-template-columns: 1fr; gap: 26px; max-width: 550px }
+  .about-portrait { width: min(100%, 480px); margin-inline: auto }
+  .about-portrait img { aspect-ratio: 5 / 4 }
 }
 @media (max-width: 600px) {
   .bar { gap: 6px }
@@ -212,7 +244,6 @@ dialog::backdrop { background: #112f31b8 }
   .copy > p:not(.signature) { font-size: .94rem; line-height: 1.7 }
   .actions .btn { padding-inline: 9px; gap: 6px; font-size: clamp(.72rem,3.15vw,.88rem); min-height: 46px }
   .heading { margin-bottom: 22px }
-  .split { width: 88% }
   h2 { font-size: clamp(1.65rem,7.4vw,2.2rem) }
 }
 @media (max-width: 370px) {
@@ -297,12 +328,15 @@ dialog::backdrop { background: #112f31b8 }
   background: #f6fbfa; box-shadow: 0 20px 85px #10262866;
 }
 .course-dialog-grid { display: grid; grid-template-columns: 37% 63% }
-.course-dialog-photo { height: 100%; object-position: 50% 25% }
+.course-dialog-photo {
+  height: 100%; object-position: 50% 25%; border-radius: 0;
+}
 .course-dialog-copy {
   position: relative; display: grid; align-content: center; justify-items: start;
   gap: 13px; padding: 55px clamp(20px, 4vw, 44px) clamp(25px, 4vw, 36px);
 }
-.course-dialog-copy .close { border: 1px solid var(--line) }
+.course-dialog-dismiss { position: sticky; top: 0; height: 0; z-index: 2 }
+.course-dialog-dismiss .close { border: 1px solid var(--line) }
 .course-dialog-copy h3 { font-size: clamp(1.5rem, 3.25vw, 2.5rem); text-wrap: initial }
 .course-dialog-copy > p:not(.panel-label) { font-size: .94rem }
 .course-dialog-info { width: 100%; margin: 0; font-size: .88rem; line-height: 1.55 }
@@ -406,6 +440,7 @@ dialog::backdrop { background: #112f31b8 }
 .offer :focus-visible { outline-color: white }
 
 @media (max-width: 800px) {
+  .course-dialog-photo { object-fit: contain; background: #e5eeea }
   .course-banner { grid-template-columns: 59% 41% }
   .course-banner-photo { min-height: 280px }
   .testimonials-placeholder { grid-template-columns: auto 1fr }
@@ -418,9 +453,10 @@ dialog::backdrop { background: #112f31b8 }
     border-left: 0; border-bottom: 4px solid var(--line);
   }
   .course-banner-copy { gap: 14px; background: #214e50d9 }
-  .course-dialog-photo { height: min(20dvh, 148px); object-position: 50% 22% }
+  .course-dialog-photo {
+    height: min(42dvh, 320px); object-position: center;
+  }
   .course-dialog-copy { padding: 20px; gap: 12px; position: static }
-  .course-dialog-copy .close { z-index: 1 }
   .testimonials-placeholder { gap: 12px }
   .testimonials-placeholder img { width: 45px }
   .testimonial-toolbar { flex-wrap: wrap }

@@ -107,10 +107,12 @@
         </span>
       </button>
       <dialog id="resumo" class="course-dialog" aria-labelledby="nome" aria-describedby="resumo-descricao">
+        <div class="course-dialog-dismiss">
+          <button class="close" type="button" aria-label="Fechar resumo do curso" autofocus>×</button>
+        </div>
         <div class="course-dialog-grid">
           <img class="course-dialog-photo" src="assets/img/docente.webp" width="900" height="1350" alt="Dra. Marcella Braga" loading="lazy">
           <div class="course-dialog-copy">
-            <button class="close" type="button" aria-label="Fechar resumo do curso" autofocus>×</button>
             <p class="panel-label">Formação veterinária</p>
             <h3 id="nome">Aperfeiçoamento em Dermatologia</h3>
             <p id="resumo-descricao">Aprofunde seus conhecimentos em dermatologia veterinária de cães e gatos com a Dra. Marcella Braga.</p>
@@ -156,13 +158,26 @@
       </div>
     </section>
 
-    <section id="sobre" class="wrap block split">
-      <img src="assets/img/sobre.webp" width="900" height="1350" alt="Marcella Braga de jaleco branco" loading="lazy">
-      <div>
-        <h2>Sobre a Marcella</h2>
-        <p>Sou Marcella Braga, médica veterinária e professora universitária e de pós-graduação. No consultório, atendo cães e gatos nas áreas de dermatologia e alergologia.</p>
-        <p>Também levo a dermatologia para a sala de aula e participo de reportagens do <a href="https://vidadebicho.globo.com/racas/noticia/2023/02/os-principais-cuidados-que-os-tutores-devem-ter-com-o-spitz-alemao.ghtml">Vida de Bicho</a> sobre cuidados com os pets.</p>
-        <strong>CRMV-RJ 9540</strong>
+    <section id="sobre" class="about block" aria-labelledby="sobre-titulo">
+      <div class="wrap about-layout">
+        <figure class="about-portrait">
+          <img src="assets/img/sobre.webp" width="900" height="1350" alt="Marcella Braga sorrindo, de jaleco branco" loading="lazy">
+          <figcaption>CRMV-RJ 9540</figcaption>
+        </figure>
+        <div class="about-copy">
+          <h2 id="sobre-titulo">Muito prazer, sou <span class="about-name">Marcella Braga</span></h2>
+          <p class="about-intro">Sou médica veterinária e professora universitária e de pós-graduação.</p>
+          <dl class="about-topics">
+            <div>
+              <dt>No consultório</dt>
+              <dd>Atendo cães e gatos com foco em dermatologia e alergologia veterinária, no Rio de Janeiro.</dd>
+            </div>
+            <div>
+              <dt>Na sala de aula</dt>
+              <dd>Ensino dermatologia veterinária. Também participo de reportagens do <a href="https://vidadebicho.globo.com/racas/noticia/2023/02/os-principais-cuidados-que-os-tutores-devem-ter-com-o-spitz-alemao.ghtml">Vida de Bicho</a> sobre cuidados com os pets.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
