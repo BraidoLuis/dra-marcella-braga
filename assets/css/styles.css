@@ -113,6 +113,21 @@ h1 {
   letter-spacing: -.035em; margin: 20px 0;
 }
 .hero-specialty { color: #316e65 }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .hero-specialty {
+      display: inline-block;
+      background: linear-gradient(110deg, #316e65 43%, #579287 50%, #316e65 57%) 100% 0 / 280% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: hero-shine 3s ease-in-out infinite;
+    }
+  }
+}
+@keyframes hero-shine {
+  0% { background-position: 100% 0 }
+  34%, 100% { background-position: 0 0 }
+}
 .copy > p:not(.signature) { font-size: clamp(1.06rem,1.5vw,1.24rem); max-width: 25em }
 .actions { justify-content: flex-start; flex-wrap: wrap; gap: 14px; margin-top: 27px }
 .portrait { position: relative; aspect-ratio: 1 }
