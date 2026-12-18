@@ -318,7 +318,7 @@ dialog::backdrop { background: #112f31b8 }
   .course-banner { max-width: 440px }
   .course-banner picture { display: block; border-bottom: 2px solid #a6e0cc }
   .course-banner img {
-    aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; border-radius: 0;
+    height: auto; aspect-ratio: 2 / 3; object-fit: contain; border-radius: 0;
   }
   .course-card-mobile {
     display: grid; justify-items: start; gap: 12px; padding: clamp(18px, 5.5vw, 28px);
