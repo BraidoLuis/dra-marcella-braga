@@ -4,6 +4,44 @@ const menuLabel = toggle.querySelector('.toggle-label');
 const mobile = matchMedia('(max-width: 800px)');
 const summary = document.querySelector('#resumo');
 
+const header = document.querySelector('.site-header');
+const sectionLinks = [...menu.querySelectorAll('a[href^="#"]:not(.menu-booking)')];
+const sections = [...document.querySelectorAll('main > section[id]')].map(section => ({
+  element: section,
+  link: sectionLinks.find(link => link.hash === (section.id === 'curso' ? '#cursos' : '#' + section.id)),
+}));
+
+let sectionFrame;
+
+function updateCurrentSection() {
+  sectionFrame = undefined;
+  const activationLine = header.getBoundingClientRect().bottom + 32;
+  let currentLink;
+
+  for (const {element, link} of sections) {
+    if (element.getBoundingClientRect().top > activationLine) break;
+    currentLink = link;
+  }
+
+  for (const link of sectionLinks) {
+    if (link === currentLink) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+}
+
+function scheduleSectionUpdate() {
+  if (sectionFrame === undefined) sectionFrame = requestAnimationFrame(updateCurrentSection);
+}
+
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('load', scheduleSectionUpdate);
+window.addEventListener('pageshow', scheduleSectionUpdate);
+updateCurrentSection();
+
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   menuLabel.textContent = open ? 'Fechar' : 'Menu';
